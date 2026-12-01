@@ -8,15 +8,81 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍄</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@400;500;700&family=Limelight&family=Linden+Hill:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   
   <style>
     :root{
-      --forest:#33423B; --earth:#673815; --white:#FCFCFC;
-      --f-a:rgba(51,66,59,.12); --w-a:rgba(252,252,252,.14); --w-b:rgba(252,252,252,.72);
-      --hero-bg:var(--forest);
-      --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+      /* ==========================================================================
+         🎨 MASTER DESIGN SYSTEM & THEME CONTROL CENTER
+         Aap yahan se pure website ke Colors, Fonts aur Layout control kar sakte hain!
+         ========================================================================== */
+
+      /* --- 1. BRAND COLORS --- */
+      --forest: #33423B;               /* Primary Dark Forest (Hero, CTA, Process, Main Headings) */
+      --earth: #673815;                /* Warm Earthy Brown (Buttons, Badges, Highlights, Accents) */
+      --amber: #e29b68;                /* Glowing Amber (Italic highlights, icons, active elements) */
+      --star-color: #f59e0b;           /* Review stars gold color */
+
+      /* --- 2. BASE & TEXT COLORS --- */
+      --white: #FCFCFC;                /* Luminous off-white (Text on dark backgrounds) */
+      --white-pure: #ffffff;           /* Pure white (Card backgrounds, buttons) */
+      --card-bg: #ffffff;              /* Standard card background */
+      --text-dark: var(--forest);      /* Primary dark text color */
+      --text-muted: rgba(51,66,59,.8); /* Muted body text on light backgrounds */
+      --text-light-muted: rgba(252,252,252,.82); /* Muted text on dark backgrounds */
+
+      /* --- 3. SECTION BACKGROUND COLORS --- */
+      --bg-hero: var(--forest);        /* Hero section background */
+      --bg-oyster: #ffffff;            /* Section 2 (Oyster Details) background */
+      --bg-collection-top: #f2e2dd;    /* Collection section top gradient tone */
+      --bg-collection-bot: #fdf9f6;    /* Collection section bottom gradient tone */
+      --bg-process: var(--forest);     /* Our Process section background */
+      --bg-plate: #f4efe9;             /* From Pan to Plate warm organic linen */
+      --bg-vedyra-top: var(--earth);   /* Vedyra Natural top earthy brown */
+      --bg-vedyra-bot: var(--forest);  /* Vedyra Natural bottom dark forest */
+      --vedyra-btn-bg: var(--earth);   /* Vedyra Explore More button background */
+      --bg-story: #ffffff;             /* Our Story (frames-story) background */
+      --bg-reviews: #f6f5f1;           /* Reviews & Testimonials section */
+      --bg-cta: #32413A;               /* CTA / Order section */
+      --bg-footer: #f6f4ee;            /* Footer background */
+
+      /* --- 4. COLLECTION STAGE & CARDS --- */
+      --col-ink: #3a2f2c;              /* Collection section text ink */
+      --col-eyebrow: #935845;          /* Collection eyebrow copper tone */
+      --tile-elm-top: #f7ede8;         /* Elm Oyster card top gradient */
+      --tile-elm-bot: #ecdcd5;         /* Elm Oyster card bottom gradient */
+      --tile-pearl-top: #ffffff;       /* Pearl Oyster card top gradient */
+      --tile-pearl-bot: #f4efe9;       /* Pearl Oyster card bottom gradient */
+      --tile-king-top: #f2f6f4;        /* King Oyster card top gradient */
+      --tile-king-bot: #dce8e3;        /* King Oyster card bottom gradient */
+      --col-shadow: rgba(120,80,70,.22);
+      --col-bg-top: var(--bg-collection-top);
+      --col-bg-bot: var(--bg-collection-bot);
+      --col-cloud: var(--forest);
+
+      /* --- 5. TYPOGRAPHY & FONTS --- */
+      --font-serif: 'Fraunces', Georgia, serif;            /* Main Headings & Brand Logo */
+      --font-sans: 'DM Sans', system-ui, sans-serif;       /* Main Body, UI, Buttons & Descriptions */
+      --font-luxury: 'Cormorant Garamond', Georgia, serif; /* Luxury Collection Heading */
+      --font-accent: 'Montserrat', system-ui, sans-serif;  /* Collection Sub-text, Eyebrow & Button */
+      --font-cta: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* CTA Section Font */
+      --font-vedyra-title: 'Limelight', sans-serif;       /* Vedyra Natural Heading Font */
+      --font-vedyra-sub: 'Linden Hill', Georgia, serif;    /* Vedyra Natural Subtitle Font */
+
+      /* Global aliases */
+      --serif: var(--font-serif);
+      --sans: var(--font-sans);
+
+      /* --- 6. GLOBAL LAYOUT & RESPONSIVE METRICS --- */
+      --site-max: 1600px;                  /* Global container maximum width */
+      --site-pad: clamp(20px, 4vw, 48px);  /* Responsive side padding across all screen sizes */
+
+      /* --- 7. OVERLAYS & TRANSPARENCIES --- */
+      --f-a: rgba(51,66,59,.12);
+      --w-a: rgba(252,252,252,.14);
+      --w-b: rgba(252,252,252,.72);
+      --hero-bg: var(--bg-hero);
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
@@ -24,29 +90,29 @@
     img{max-width:100%;display:block}
     a{color:inherit;text-decoration:none}
     :focus-visible{outline:2px solid var(--white);outline-offset:3px}
-    .wrap{max-width:1500px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+    .wrap{max-width:var(--site-max);margin:0 auto;padding:0 var(--site-pad);box-sizing:border-box}
     .h2{font:600 clamp(2.5rem,5vw,4.2rem)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 1rem}
     .body{font-size:1.1rem;max-width:34rem;color:inherit;opacity:.85}
 
-    .btn-solid{display:inline-flex;gap:.5rem;align-items:center;background:#ffffff;color:var(--forest);padding:.65rem 1.3rem;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s,background .2s,box-shadow .2s,color .2s}
+    .btn-solid{display:inline-flex;gap:.5rem;align-items:center;background:#ffffff;color:var(--forest);padding:.65rem 1.3rem;border-radius:5px;font-weight:700;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s,background .2s,box-shadow .2s,color .2s}
     .btn-solid:hover{transform:translateY(-2px);background:#f6f4ee;color:var(--earth);box-shadow:0 8px 22px rgba(0,0,0,.18)}
     .btn-solid.big{padding:1rem 2rem;font-size:1.15rem}
 
     /* nav */
-    .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,48px);width:100%;transition:background .3s}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--site-pad);width:100%;transition:background .3s;box-sizing:border-box}
     .nav.scrolled{background:rgba(51,66,59,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--w-a)}
-    .nav-inner{max-width:1500px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center}
+    .nav-inner{max-width:var(--site-max);margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center}
     .nav-brand{font:800 1.4rem var(--serif);display:flex;gap:.5rem;align-items:center}
-    .nav-right{display:flex;gap:1.6rem;align-items:center;font-weight:500}
+    .nav-right{display:flex;gap:clamp(1rem,1.8vw,1.6rem);align-items:center;font-weight:500}
     .nav-right a:not(.btn-solid):hover{opacity:.7}
-    @media(max-width:700px){.nav-right a:not(.btn-solid){display:none}}
+    @media(max-width:768px){.nav-right a:not(.btn-solid){display:none}}
 
     /* hero */
     .scrolly{height:500vh;position:relative}
     .sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--hero-bg)}
     #mushroomCanvas{mix-blend-mode:screen;position:absolute;inset:0;width:100%;height:100%}
     .sticky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.25));pointer-events:none}
-    .beats{position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);max-width:1500px;margin:0 auto;pointer-events:none}
+    .beats{position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:0 var(--site-pad);max-width:var(--site-max);margin:0 auto;pointer-events:none}
     .beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(16px,6vw,90px);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
     .beat.active{opacity:1;transform:none;pointer-events:auto}
     .beat.center{align-items:center;text-align:center}
@@ -101,30 +167,30 @@
       position:fixed;
       z-index:40;
       pointer-events:none;
-      width: clamp(140px, 18vw, 240px);
-      height: auto;
+      width: 232px;
+      height: 161px;
       object-fit: contain;
-      filter: drop-shadow(0 14px 28px rgba(0,0,0,.22));
-      will-change: transform, opacity;
+      will-change: transform, opacity, width, height, filter;
       opacity: 0;
-      transition: opacity .3s ease;
       left: 0;
       top: 0;
+      filter: none;
     }
     /* oyster */
-    .oyster{background:#ffffff;color:var(--forest);padding:clamp(70px,12vw,140px) 0;box-sizing:border-box}
+    .oyster{background:var(--bg-oyster);color:var(--forest);padding:clamp(70px,12vw,140px) 0;box-sizing:border-box}
     .oyster *{box-sizing:border-box}
     .oyster-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,6vw,80px);align-items:center}
     .oyster-visual{display:flex;flex-direction:column;align-items:center}
     .oyster-art{position:relative;width:100%;max-width:440px;min-height:360px;background:transparent;overflow:visible;box-shadow:none;border:none;display:flex;align-items:center;justify-content:center}
-    .oyster-art img{width:auto;height:auto;max-width:100%;max-height:360px;object-fit:contain;filter:drop-shadow(0 16px 28px rgba(31,39,35,.12));transition:opacity .35s ease,transform .35s ease}
+    .oyster-art img{width:auto;height:auto;max-width:100%;max-height:360px;object-fit:contain;filter:drop-shadow(0 16px 28px rgba(31,39,35,.12))}
     .oyster-art img[src*="oyster-4"]{transform:scale(0.8)!important;max-height:295px!important}
     .ring{display:none}
     .oyster-thumbs{display:flex;gap:12px;margin-top:1.5rem;justify-content:center;flex-wrap:wrap}
-    .thumb-btn{width:58px;height:58px;border-radius:50%;border:1px solid rgba(51,66,59,.12);background:#ffffff;padding:4px;cursor:pointer;transition:all .25s ease;overflow:hidden;outline:none;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.06)}
-    .thumb-btn img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
-    .thumb-btn:hover{transform:translateY(-3px);border-color:var(--earth);box-shadow:0 8px 18px rgba(163,92,57,.2)}
-    .thumb-btn.active{border-color:var(--earth);box-shadow:0 0 0 3px rgba(163,92,57,.35);transform:scale(1.08)}
+    .thumb-btn{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(51,66,59,.12);background:#ffffff;padding:4px;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.3,1),border-color .28s,box-shadow .28s;overflow:hidden;outline:none;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.06)}
+    .thumb-btn img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s ease}
+    .thumb-btn:hover{transform:translateY(-3px) scale(1.05);border-color:var(--earth);box-shadow:0 8px 18px rgba(163,92,57,.2)}
+    .thumb-btn.active{border-color:var(--earth);box-shadow:0 0 0 3px rgba(163,92,57,.35),0 6px 14px rgba(0,0,0,.08);transform:scale(1.1)}
+    .thumb-btn.active img{transform:scale(1.06)}
 
     /* oyster right side (premium modern card design) */
     .oyster-content{display:flex;flex-direction:column;}
@@ -139,7 +205,7 @@
     .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:1.8rem}
     @media(max-width:540px){.stats-grid{grid-template-columns:1fr;gap:10px}}
     .stat-box{position:relative;background:#fbfaf8;border:1px solid rgba(51,66,59,.08);border-radius:18px;padding:16px 16px 14px;box-shadow:0 4px 16px rgba(31,39,35,.04);transition:all .28s cubic-bezier(.2,.8,.3,1);overflow:hidden}
-    .stat-box::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--earth),#e29b68);opacity:0;transition:opacity .25s ease}
+    .stat-box::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--earth),var(--amber));opacity:0;transition:opacity .25s ease}
     .stat-box:hover{transform:translateY(-3px);background:#ffffff;border-color:rgba(103,56,21,.25);box-shadow:0 12px 28px rgba(31,39,35,.08)}
     .stat-box:hover::before{opacity:1}
     .stat-num{display:flex;align-items:baseline;gap:3px;margin-bottom:2px}
@@ -177,64 +243,485 @@
 
     @media(max-width:800px){.oyster-grid{grid-template-columns:1fr}.oyster-art{max-width:320px;margin:0 auto}}
 
-/* ===== process carousel (full-width) ===== */
-    .story{position:relative;background:var(--forest);color:var(--white);padding:clamp(80px,10vw,130px) 0 clamp(100px,12vw,140px);overflow-x:clip}
-    .story-head{text-align:center;padding:0 clamp(20px,4vw,48px);margin:0 auto 2.2rem;max-width:1500px;display:flex;flex-direction:column;align-items:center}
-    .story-tag{display:inline-flex;align-items:center;gap:.5rem;font:700 .75rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--white);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:.4rem 1.1rem;border-radius:99px;margin-bottom:1.2rem;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-    .story-tag i{color:#e29b68;font-size:.85rem}
-    .story-head .h2{font:600 clamp(2.8rem,5.5vw,4.5rem)/1.1 var(--serif);color:var(--white);letter-spacing:-.02em;margin:0 0 .9rem;text-align:center}
-    .story-head .h2 span{color:#e8cbb6;font-style:italic}
-    .story-sub{color:rgba(252,252,252,.78);font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.6;max-width:44rem;margin:0 auto;text-align:center;font-weight:400}
+/* ===== process carousel (3D Stage) ===== */
+.story{
+  position:relative;
+  background:var(--bg-process);
+  color:var(--white);
+  padding:clamp(65px,7vw,105px) 0 clamp(75px,8vw,115px);
+  overflow:hidden;
+  --pw:clamp(270px,28vw,320px);
+}
+@media(max-width:768px){
+  .story{
+    padding:50px 0 70px;
+    --pw:clamp(240px,74vw,300px);
+  }
+}
+.story-head{
+  text-align:center;
+  max-width:var(--site-max);
+  margin:0 auto clamp(1.8rem,3.2vw,2.8rem);
+  padding:0 var(--site-pad);
+  position:relative;
+  z-index:2;
+}
+.story-head .story-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  font:700 .75rem var(--sans);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--bg-collection-top);
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  padding:.4rem 1.1rem;
+  border-radius:99px;
+  margin-bottom:1rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+.story-head .story-tag i{color:var(--amber);font-size:.85rem}
+.story-head .h2{
+  font:600 clamp(2.4rem,4.8vw,4rem)/1.15 var(--serif);
+  color:var(--white);
+  letter-spacing:-.02em;
+  margin:0 0 .8rem;
+  text-align:center;
+}
+.story-head .story-sub{
+  color:rgba(252,252,252,.82);
+  font-size:clamp(1rem,1.8vw,1.2rem);
+  line-height:1.6;
+  max-width:44rem;
+  margin:0 auto;
+  text-align:center;
+  font-weight:400;
+}
 
-    .pc-viewport{overflow-x:clip;padding:24px 0 0;width:100%;max-width:1500px;margin:0 auto}
-    .pc-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin:2rem 0 .4rem}
-    .pc-controls button.pc-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:#ffffff;color:var(--forest);cursor:pointer;font-size:1.2rem;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.18);transition:all .25s ease}
-    .pc-controls button.pc-arrow:hover{background:#ffffff;color:var(--earth);transform:scale(1.1);box-shadow:0 8px 24px rgba(0,0,0,.26)}
-    .pc-dots{display:flex;gap:10px}
-    .pc-dots button{width:36px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.35);cursor:pointer;padding:0;transition:all .3s ease}
-    .pc-dots button.active{background:#ffffff;width:44px}
-    .pc-dots button.active{background:var(--white)}
+/* viewport: overflow visible, taki hover card aur shadow kate nahi */
+.pc-viewport{
+  overflow:visible;
+  padding:60px var(--site-pad) 45px;
+  width:70%;
+  max-width:var(--site-max);
+  margin:0 auto;
+  perspective:1200px;
+  perspective-origin:50% 45%;
+  box-sizing:border-box;
+}
+.pc-dots{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:12px auto 0;
+  position:relative;
+  z-index:60;
+}
+.pc-dots button{
+  width:36px;
+  height:5px;
+  border:0;
+  border-radius:4px;
+  background:rgba(255,255,255,.35);
+  cursor:pointer;
+  padding:0;
+  transition:all .3s ease;
+}
+.pc-dots button.active{background:#ffffff;width:46px}
 
-    .story{--pw:clamp(240px,26vw,300px)}
-    /* track ki height fixed: hover par card neeche badhega, layout nahi hilega */
-    .pc-track{position:relative;display:flex;align-items:flex-start;gap:26px;height:calc(var(--pw)*.75 + 74px);transition:transform .55s cubic-bezier(.22,.8,.3,1);will-change:transform}
+/* track */
+.pc-track{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:28px;
+  height:calc(var(--pw)*.75 + 180px);
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+  will-change:transform;
+  transform-style:preserve-3d;
+}
 
-    /* card = IMAGE div (upar) + BACK div (peeche) */
-    .panel{flex:0 0 var(--pw);position:relative;padding-bottom:4px;opacity:.9;transform:scale(.94);transition:transform .5s ease,opacity .5s ease;cursor:pointer;z-index:1}
-    .panel.is-active{opacity:1;transform:scale(1);z-index:5}
-    .panel:hover{z-index:5}
+/* hidden cards */
+.panel{
+  flex:0 0 var(--pw);
+  position:relative;
+  padding-bottom:4px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:scale(.8) translateZ(-60px);
+  filter:none;
+  transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .35s ease,visibility .35s ease,filter .35s ease;
+  cursor:pointer;
+  z-index:1;
+  transform-origin:center 70%;
+  will-change:transform,opacity;
+}
 
-    /* peeche wala div: image se 5px left-right bada, neeche 15px nikla hua */
-    .panel-back{
-      position:absolute;left:-5px;right:-5px;top:40px;bottom:-15px;z-index:0;
-      background:#fff;
-      border-radius:8px 8px 18px 18px;
-      border-bottom:5px solid var(--earth);
-      box-shadow:0 18px 38px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.12),inset 0 -10px 14px -10px rgba(103,56,21,.25);
-      transition:box-shadow .4s ease;
+/* 3 visible cards: opacity 1 (see-through nahi), sirf halka dim */
+.panel.is-visible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  z-index:15;
+  filter:brightness(.93);
+  transform:scale(.95) translateZ(15px);
+}
+.panel.is-visible.is-left{transform:scale(.95) rotateY(-12deg) translateZ(15px)}
+.panel.is-visible.is-right{transform:scale(.95) rotateY(12deg) translateZ(15px)}
+
+/* center active card */
+.panel.is-active{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:scale(1.16) translateY(-20px) rotateY(0deg) translateZ(80px);
+  filter:none;
+  z-index:35;
+}
+
+/* hover: jisper hover ho sirf wahi bada ho, baaki sabhi chota ho jaye */
+.pc-track:hover .panel.is-visible:not(:hover){
+  opacity:.62!important;
+  transform:scale(.86) translateY(6px) translateZ(0)!important;
+  filter:brightness(.82)!important;
+  z-index:10!important;
+}
+.pc-track:hover .panel.is-visible:not(:hover) .panel-back{
+  box-shadow:0 8px 18px rgba(0,0,0,.15)!important;
+}
+.pc-track:hover .panel.is-visible:not(:hover) .panel-img{
+  margin:0!important;
+  border-radius:6px!important;
+}
+.pc-track:hover .panel.is-visible:not(:hover) .panel-more{
+  grid-template-rows:0fr!important;
+  opacity:0!important;
+}
+
+.panel.is-visible:hover{
+  opacity:1!important;
+  visibility:visible!important;
+  transform:scale(1.22) translateY(-26px) rotateY(0deg) translateZ(115px)!important;
+  filter:none!important;
+  z-index:55!important;
+}
+.panel.is-visible:hover .panel-back{
+  box-shadow:0 32px 64px rgba(0,0,0,.45)!important;
+}
+.panel.is-visible:hover .panel-img{
+  margin:0 -5px!important;
+  border-radius:8px 8px 0 0!important;
+}
+.panel.is-visible:hover .panel-more{
+  grid-template-rows:1fr!important;
+  opacity:1!important;
+}
+
+/* back card: ek hi clean shadow */
+.panel-back{
+  position:absolute;
+  left:-5px;right:-5px;top:40px;bottom:-15px;
+  z-index:0;
+  background:#ffffff;
+  border-radius:8px 8px 18px 18px;
+  border-bottom:6px solid var(--earth);
+  box-shadow:0 14px 30px rgba(0,0,0,.22);
+  transition:box-shadow .38s ease;
+}
+.panel.is-active .panel-back{
+  box-shadow:0 26px 50px rgba(0,0,0,.38);
+}
+
+/* image: back ke upar flush, alag shadow nahi */
+.panel-img{
+  position:relative;
+  z-index:2;
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:none;
+  transition:margin .35s ease,border-radius .35s ease;
+}
+.panel-img img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  transition:transform .35s ease;
+}
+.panel.is-active .panel-img,
+.panel:hover .panel-img{
+  margin:0 -5px;
+  border-radius:8px 8px 0 0;
+}
+.panel:hover .panel-img img,
+.panel.is-active:hover .panel-img img{transform:scale(1.04)}
+
+.panel-badge{
+  position:absolute;
+  top:12px;left:12px;
+  z-index:5;
+  background:rgba(255,255,255,.95);
+  color:var(--forest);
+  font:700 .72rem/1 var(--sans);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:5px 11px;
+  border-radius:99px;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+
+/* text */
+.panel-text{position:relative;z-index:2;padding:14px 16px 8px;text-align:center;color:var(--forest)}
+.panel h3{font:600 1.05rem/1.3 var(--serif);color:var(--forest);margin:2px 0 0;letter-spacing:-.01em}
+.panel-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .35s ease}
+.panel-more-in{overflow:hidden;min-height:0}
+.panel.is-active .panel-more,.panel:hover .panel-more{grid-template-rows:1fr;opacity:1}
+.step-tag{display:block;margin-top:.7rem;font:700 .68rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--earth)}
+.panel p{font-size:.8rem;line-height:1.5;color:rgba(51,66,59,.75);margin:.35rem 0 .7rem}
+.p-info{list-style:none;display:grid;gap:.45rem;text-align:left;margin:0;padding:.8rem .3rem .6rem;border-top:1px dashed rgba(51,66,59,.22)}
+.p-info li{display:flex;gap:.5rem;align-items:flex-start;font-size:.8rem;line-height:1.35;color:var(--forest)}
+.p-info i{color:var(--earth);flex:none;margin-top:1px;font-size:.82rem}
+
+    /* OYSTER MUSHROOM COLLECTION */
+    .collection-hero{
+      position:relative;
+      background:linear-gradient(180deg, var(--col-bg-top) 0%, var(--col-bg-bot) 88%);
+      overflow:hidden;
+      color:var(--col-ink);
+      padding:40px 0 110px;
     }
-    .panel.is-active .panel-back,.panel:hover .panel-back{box-shadow:0 26px 54px rgba(0,0,0,.38),0 6px 14px rgba(0,0,0,.16),inset 0 -10px 14px -10px rgba(103,56,21,.35)}
+    .collection-hero .wrap{
+      max-width:var(--site-max);
+      margin:0 auto;
+      padding:40px var(--site-pad) 120px;
+      display:grid;
+      grid-template-columns:30% 1fr;
+      align-items:center;
+      gap:clamp(24px, 3.5vw, 44px);
+      position:relative;
+      z-index:2;
+      box-sizing:border-box;
+    }
+    .collection-copy{
+      padding-top:10px;
+    }
+    .collection-eyebrow{
+      display:inline-block;
+      font:600 .75rem var(--font-accent);
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      color:var(--col-eyebrow);
+      margin-bottom:12px;
+    }
+    .collection-copy h2{
+      font-family:var(--font-luxury);
+      font-weight:600;
+      font-size:clamp(30px,3.6vw,46px);
+      line-height:1.2;
+      margin:0 0 16px;
+      letter-spacing:.01em;
+      color:var(--col-ink);
+    }
+    .collection-desc{
+      font-family:var(--font-accent);
+      font-size:clamp(.88rem,1.1vw,.98rem);
+      line-height:1.65;
+      color:rgba(58,47,44,.82);
+      margin:0 0 26px;
+    }
+    .collection-btn{
+      display:inline-block;
+      font-family:var(--font-accent);
+      font-weight:600;
+      font-size:11px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--bg-collection-bot);
+      text-decoration:none;
+      border:1.5px solid var(--col-ink);
+      background-color:#3A2F2C ;
+      padding:11px 22px;
+      border-radius:4px;
+      transition:all .25s ease;
+    }
+    .collection-btn:hover, .collection-btn:focus-visible{
+      background:var(--col-ink);
+      transform:translateY(-2px);
+      box-shadow:0 6px 18px rgba(58,47,44,.18);
+    }
+    .collection-stage{
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:20px;
+      align-items:end;
+      width:100%;
+      padding:30px 6px 16px;
+    }
+    @media(max-width:960px){
+      .collection-hero .wrap{grid-template-columns:1fr;gap:36px;padding:36px 20px 110px}
+      .collection-copy{text-align:center;max-width:540px;margin:0 auto}
+      .collection-stage{gap:16px;max-width:680px;margin:0 auto}
+    }
+    @media(max-width:640px){
+      .collection-stage{grid-template-columns:1fr;max-width:320px;gap:24px}
+    }
 
-    /* upar wala div: image */
-    .panel-img{position:relative;z-index:2;border-radius:6px;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.28);transition:margin .35s ease,border-radius .35s ease}
-    .panel-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-    .panel.is-active .panel-img,.panel:hover .panel-img{margin:0 -5px;border-radius:8px 8px 0 0}
-    .panel-badge{position:absolute;top:12px;left:10px;z-index:3;color:#673815;font:700 .72rem var(--sans);letter-spacing:.05em;padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}
+    .col-card{
+      position:relative;
+      border-radius:20px;
+      padding:24px 18px 20px;
+      text-align:center;
+      transition:transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s ease;
+      cursor:pointer;
+      overflow:visible!important;
+    }
+    .col-card-bg{
+      position:absolute;
+      inset:0;
+      border-radius:20px;
+      z-index:0;
+      transition:transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+      border:1px solid rgba(58,47,44,.08);
+      box-shadow:0 10px 28px rgba(58,47,44,.08);
+    }
+    .bg-elm{
+      background:linear-gradient(175deg, var(--tile-elm-top) 0%, var(--tile-elm-bot) 100%);
+    }
+    .bg-pearl{
+      background:linear-gradient(175deg, var(--tile-pearl-top) 0%, var(--tile-pearl-bot) 100%);
+      box-shadow:0 18px 42px rgba(58,47,44,.13);
+      border:1.5px solid rgba(226,155,104,.4);
+    }
+    .bg-king{
+      background:linear-gradient(175deg, var(--tile-king-top) 0%, var(--tile-king-bot) 100%);
+    }
 
-    /* text: normal me sirf title, active card aur hover par automatic full details */
-    .panel-text{position:relative;z-index:2;padding:14px 16px 6px;text-align:center;color:var(--forest)}
-    .panel h3{font:700 .98rem/1.3 var(--sans);color:var(--forest);margin:0}
-    .panel-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .35s ease}
-    .panel-more-in{overflow:hidden;min-height:0}
-    .panel.is-active .panel-more,.panel:hover .panel-more{grid-template-rows:1fr;opacity:1}
-    .step-tag{display:block;margin-top:.7rem;font:700 .68rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--earth)}
-    .panel p{font-size:.8rem;line-height:1.5;color:rgba(51,66,59,.75);margin:.35rem 0 .7rem}
-    .p-info{list-style:none;display:grid;gap:.4rem;text-align:left;margin:0;padding:.7rem .3rem .6rem;border-top:1px dashed rgba(51,66,59,.22)}
-    .p-info li{display:flex;gap:.5rem;align-items:flex-start;font-size:.78rem;line-height:1.35;color:var(--forest)}
-    .p-info i{color:var(--earth);flex:none;margin-top:1px}
+    /* CENTER FEATURED CARD */
+    .col-card.is-featured{
+      transform:translateY(-14px);
+      z-index:2;
+      padding-top:32px;
+    }
+    .col-card-badge{
+      position:absolute;
+      top:-12px;
+      left:50%;
+      transform:translateX(-50%);
+      background:var(--forest);
+      color:#ffffff;
+      font:700 .68rem/1 var(--sans);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      padding:6px 13px;
+      border-radius:99px;
+      box-shadow:0 6px 16px rgba(51,66,59,.25);
+      white-space:nowrap;
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      z-index:5;
+    }
+    .col-card-badge i{
+      color:#e29b68;
+      font-size:.72rem;
+    }
+
+    /* IMAGE: NO OVERFLOW CLIPPING, GROWS SMOOTHLY */
+    .col-card-img{
+      height:160px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 14px;
+      position:relative;
+      z-index:2;
+      overflow:visible!important;
+    }
+    .col-card.is-featured .col-card-img{
+      height:185px;
+    }
+    .col-card-img img{
+      display:block;
+      max-width:100%;
+      max-height:100%;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      filter:drop-shadow(0 12px 20px rgba(58,47,44,.18));
+      transition:transform .45s cubic-bezier(.16,1,.3,1), filter .45s ease;
+      transform-origin:center bottom;
+    }
+
+    /* HOVER EFFECT: ZERO CLIPPING */
+    .col-card:hover{
+      transform:translateY(-22px) scale(1.02);
+      z-index:10;
+    }
+    .col-card.is-featured:hover{
+      transform:translateY(-26px) scale(1.03);
+    }
+    .col-card:hover .col-card-bg{
+      box-shadow:0 24px 50px rgba(58,47,44,.2);
+      border-color:rgba(226,155,104,.55);
+    }
+    .col-card:hover .col-card-img img{
+      transform:scale(1.12) translateY(-6px);
+      filter:drop-shadow(0 20px 32px rgba(58,47,44,.28));
+    }
+
+    /* TYPOGRAPHY */
+    .col-card-body{
+      position:relative;
+      z-index:2;
+    }
+    .col-card-tag{
+      display:inline-block;
+      font:700 .68rem var(--sans);
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--col-eyebrow);
+      margin-bottom:6px;
+    }
+    .col-card h4{
+      font:600 1.22rem/1.25 var(--font-luxury);
+      color:var(--col-ink);
+      margin:0 0 5px;
+      letter-spacing:-.01em;
+    }
+    .col-card.is-featured h4{
+      font-size:1.35rem;
+      color:var(--forest);
+    }
+    .col-card-sub{
+      font-size:.78rem;
+      line-height:1.4;
+      color:rgba(58,47,44,.75);
+      margin:0;
+    }
+    
+     
+    @media(max-width:768px){
+      .collection-hero .wrap{
+        grid-template-columns:1fr;
+        padding:40px 20px 90px;
+        text-align:center;
+        gap:32px;
+      }
+      .collection-copy{
+        padding-top:0;
+      }
+      .collection-stage{
+        max-width:440px;
+        margin:0 auto;
+      }
+    }
 
     /* reviews */
-    .reviews{background:#f6f5f1;color:var(--forest);padding:clamp(80px,10vw,130px) 0;overflow:hidden}
+    .reviews{background:var(--bg-reviews);color:var(--forest);padding:clamp(80px,10vw,130px) 0;overflow:hidden}
     .reviews-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.8rem;margin-bottom:3rem}
     .reviews .eyebrow{color:var(--earth);display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
     .reviews .eyebrow::before{content:"";width:32px;height:2px;background:var(--earth);border-radius:2px}
@@ -242,10 +729,10 @@
     .reviews-sub{max-width:38rem;font-size:1.05rem;line-height:1.6;color:rgba(51,66,59,.75)}
     .score{display:flex;gap:1rem;align-items:center;padding:14px 22px;background:#fff;border:1px solid rgba(51,66,59,.1);border-radius:16px;box-shadow:0 8px 24px rgba(31,39,35,.06)}
     .score b{font:800 3.2rem/1 var(--serif);color:var(--earth)}
-    .stars{color:#f59e0b;display:block;letter-spacing:3px;font-size:.95rem;margin-bottom:2px}
+    .stars{color:var(--star-color);display:block;letter-spacing:3px;font-size:.95rem;margin-bottom:2px}
     .score small{font-size:.84rem;font-weight:500;color:rgba(51,66,59,.75)}
     
-    .rows{display:flex;flex-direction:column;gap:20px;width:100%;max-width:1500px;margin:0 auto;overflow:hidden;padding:10px clamp(20px,4vw,48px)}
+    .rows{display:flex;flex-direction:column;gap:20px;width:100%;max-width:var(--site-max);margin:0 auto;overflow:hidden;padding:10px var(--site-pad);box-sizing:border-box}
     .row-track{display:flex;gap:20px;padding-right:20px;width:max-content;will-change:transform}
     .row-track[data-dir="-1"]{animation:marquee-left 34s linear infinite}
     .row-track[data-dir="1"]{animation:marquee-right 34s linear infinite}
@@ -260,10 +747,10 @@
       100%{transform:translate3d(0,0,0)}
     }
 
-    .rcard{position:relative;width:min(86vw,370px);flex:none;background:#fff;color:var(--forest);border-radius:18px;border:1px solid rgba(51,66,59,.1);border-top:4px solid var(--earth);padding:26px 28px 22px;display:flex;flex-direction:column;gap:1rem;min-height:230px;box-shadow:0 6px 20px rgba(31,39,35,.05);transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
+    .rcard{position:relative;width:min(86vw,370px);flex:none;background:var(--card-bg);color:var(--forest);border-radius:18px;border:1px solid rgba(51,66,59,.1);border-top:4px solid var(--earth);padding:26px 28px 22px;display:flex;flex-direction:column;gap:1rem;min-height:230px;box-shadow:0 6px 20px rgba(31,39,35,.05);transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
     .rcard::before{content:"\201C";position:absolute;right:20px;top:-6px;font:800 6rem/1 var(--serif);color:var(--earth);opacity:.1;pointer-events:none}
     .rcard:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(31,39,35,.12)}
-    .rstars{color:#f59e0b;font-size:.82rem;letter-spacing:3px}
+    .rstars{color:var(--star-color);font-size:.82rem;letter-spacing:3px}
     .rcard blockquote{font:400 1rem/1.7 var(--sans);color:rgba(51,66,59,.9);margin:0}
     .rcard figcaption{display:flex;gap:14px;align-items:center;margin-top:auto;padding-top:1rem;border-top:1px solid rgba(51,66,59,.08)}
     .av{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#e8e4da;flex:none;position:relative;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(103,56,21,.35)}
@@ -271,42 +758,22 @@
     .av-fallback{display:none;width:100%;height:100%;place-items:center;font:700 1rem var(--serif);color:var(--earth);background:#efe9dc}
     .rcard-info{display:flex;flex-direction:column;gap:2px;min-width:0}
     .rcard-info b{font:700 .96rem/1.3 var(--sans);color:var(--forest)}
-    .rcard-role{font-size:.82rem;color:var(--earth);font-weight:600;line-height:1.3}
     .rcard-org{font-size:.78rem;color:rgba(51,66,59,.55);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-    /* cta (3-column layout: left text | center PNG | right action) */
-    .cta{position:relative;background:#ede9df;color:var(--forest);padding:clamp(80px,10vw,120px) clamp(20px,4vw,48px);overflow:hidden}
-    .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 30%,rgba(255,255,255,.6),transparent 75%);pointer-events:none}
-    
-    .cta-grid{position:relative;z-index:2;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(20px,3.5vw,45px);align-items:center}
-    @media(max-width:960px){.cta-grid{grid-template-columns:1fr;text-align:center;gap:30px}}
-    
-    /* Left column */
-    .cta-left{display:flex;flex-direction:column;align-items:flex-start;transition:opacity .45s ease,transform .45s ease}
-    @media(max-width:960px){.cta-left{align-items:center}}
-    .cta-left.fade-out{opacity:0;transform:translateY(8px)}
-    .cta-left .h2{font:700 clamp(2.4rem,4.4vw,3.8rem)/1.08 var(--serif);color:var(--forest);margin:0 0 1.2rem;letter-spacing:-.025em}
-    .cta-left .h2 em{font-style:italic;font-weight:400;color:var(--earth)}
-    .cta-left p{color:rgba(51,66,59,.82);font-size:1.05rem;line-height:1.6;margin:0 0 .75rem}
-    .cta-left p:last-child{margin-bottom:0}
-    
-    /* Center column: floating PNG image */
-    .cta-center{display:flex;justify-content:center;align-items:center;position:relative}
-    .cta-img-wrap{position:relative;width:100%;max-width:380px;display:flex;justify-content:center;align-items:center}
-    .cta-img-wrap::before{content:"";position:absolute;width:260px;height:260px;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 70%);border-radius:50%;z-index:0;pointer-events:none}
-    .cta-center img{position:relative;z-index:1;width:auto;height:auto;max-width:100%;max-height:300px;object-fit:contain;filter:drop-shadow(0 16px 30px rgba(51,66,59,.18));transition:opacity .45s ease,transform .45s ease;animation:floatingMushroom 4s ease-in-out infinite}
-    .cta-center img.fade-out{opacity:0;transform:scale(0.92)}
-    @keyframes floatingMushroom{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(1deg)}}
-
-    /* Right column */
-    .cta-right{display:flex;flex-direction:column;align-items:flex-start;transition:opacity .45s ease,transform .45s ease}
-    @media(max-width:960px){.cta-right{align-items:center}}
-    .cta-right.fade-out{opacity:0;transform:translateY(8px)}
-    .cta-right .h2{font:700 clamp(2.4rem,4.4vw,3.8rem)/1.08 var(--serif);color:var(--forest);margin:0 0 1.2rem;letter-spacing:-.025em}
-    .cta-right .h2 em{font-style:italic;font-weight:400;color:var(--earth)}
-    .cta-right p{color:rgba(51,66,59,.82);font-size:1.05rem;line-height:1.6;margin:0 0 .75rem}
-    .cta-right p:last-child{margin-bottom:0}
-    .foot{background:#f6f4ee;color:var(--forest);padding:65px 0 26px;border-top:1px solid rgba(51,66,59,.08)}
+    /* cta (Clean centered layout: 1 heading + 1 paragraph + 2 buttons) */
+    .cta{position:relative;background:var(--bg-cta);color:#ffffff;padding:clamp(80px,9vw,120px) 0;overflow:hidden;font-family:var(--serif)}
+    .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 35%,rgba(255,255,255,.06),transparent 75%);pointer-events:none}
+    .cta-box{position:relative;z-index:2;max-width:46rem;margin:0 auto;text-align:center}
+    .cta-box .h2{font:700 clamp(2.2rem,4.4vw,3.6rem)/1.12 var(--serif);color:#ffffff;margin:0 0 1.1rem;letter-spacing:-.025em}
+    .cta-box .h2 em{font-style:italic;font-weight:400;color:var(--amber)}
+    .cta-box p{color:var(--text-light-muted);font-family:var(--serif);font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.65;max-width:38rem;margin:0 auto 2rem}
+    .cta-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px}
+    .cta-btn-outline{display:inline-flex;gap:.5rem;align-items:center;background:transparent;color:#ffffff;padding:1rem 2rem;border-radius:5px;font-weight:700;font-size:1.05rem;border:1.5px solid rgba(255,255,255,.4);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+    .cta-btn-outline:hover{transform:translateY(-2px);background:rgba(255,255,255,.1);border-color:#ffffff}
+    @media(max-width:520px){
+      .cta-actions .btn-solid.big,.cta-btn-outline{width:100%;justify-content:center;padding:.9rem 1.5rem;font-size:1rem}
+    }
+    .foot{background:var(--bg-footer);color:var(--forest);padding:65px 0 26px;border-top:1px solid rgba(51,66,59,.08)}
     .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
     .foot h5{font:600 1.3rem var(--serif);margin-bottom:.8rem;color:var(--forest)}
     .foot p,.foot a{display:block;color:rgba(51,66,59,.8);margin-bottom:.4rem;font-size:.95rem;transition:color .2s ease}
@@ -319,28 +786,260 @@
     [data-reveal].in{opacity:1;transform:none}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}html{scroll-behavior:auto}}
 
-    /* plate */
-    .plate{height:220vh;position:relative}
-    .plate .sticky::after{background:linear-gradient(to top,rgba(51,66,59,.85),transparent 45%)}
-    #plateCanvas{position:absolute;inset:0;width:100%;height:100%}
-    .pcap{position:absolute;left:clamp(20px,6vw,90px);bottom:12vh;max-width:min(90vw,1200px);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
-    .pcap.active{opacity:1;transform:none;pointer-events:auto}
-    .pcap h2{
+    /* plate & story sections (warm organic backgrounds, non-black) */
+    .plate{
+      position:relative;
+      background:var(--bg-plate);
+      color:var(--forest);
+      padding:clamp(65px, 7vw, 105px) 0 clamp(75px, 8vw, 115px);
+      overflow:hidden;
+      box-sizing:border-box;
+    }
+    .plate.farm-story{
+      background:var(--bg-story);
+    }
+    .plate .wrap{
+      max-width:var(--site-max);
+      margin:0 auto;
+      padding:0 var(--site-pad);
+      box-sizing:border-box;
+    }
+    .plate .story-head .story-tag{
+      background:rgba(51,66,59,.08);
+      color:var(--forest);
+      border:1px solid rgba(51,66,59,.16);
+      box-shadow:0 3px 10px rgba(51,66,59,.06);
+    }
+    .plate .story-head .story-tag i{
+      color:var(--earth);
+    }
+    .plate .story-head .h2{
+      color:var(--forest);
+    }
+    .plate .story-head .story-sub{
+      color:rgba(51,66,59,.8);
+    }
+    .plate-stage{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/9;
+      margin:0 auto;
+      overflow:hidden;
+      background:#000000;
+      cursor:default;
+    }
+    .plate-stage::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,.82) 0%, transparent 42%);
+      pointer-events:none;
+      z-index:2;
+    }
+    #plateCanvas,#storyCanvas{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      display:block;
+      z-index:1;
+    }
+    .plate .beats{
+      position:absolute;
+      inset:0;
+      z-index:3;
+      pointer-events:none;
+    }
+    .plate .pcap{
+      position:absolute;
+      left:clamp(20px, 4vw, 40px);
+      bottom:clamp(20px, 4vw, 36px);
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity .45s ease, transform .45s ease;
+      pointer-events:none;
+    }
+    .plate .pcap.active{
+      opacity:1;
+      transform:none;
+    }
+    .plate .pcap h2{
       font-family:var(--serif);
-      font-weight:800;
-      font-size:clamp(2.8rem, 8vw, 7.5rem);
-      line-height:0.95;
-      letter-spacing:-.03em;
+      font-weight:700;
+      font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+      line-height:1.1;
+      letter-spacing:-.02em;
       color:var(--white);
-      margin-bottom:.4rem;
-      word-break:normal;
-      overflow-wrap:break-word;
+      margin:0 0 .3rem;
+      text-shadow:0 3px 12px rgba(0,0,0,.6);
     }
-    .pcap p{font-size:clamp(1rem,2vw,1.25rem);margin-bottom:1rem;text-shadow:0 2px 14px rgba(0,0,0,.6);color:var(--w-b)}
-    @media(max-width:600px){
-      .pcap{bottom:8vh;left:24px;right:24px}
-      .pcap h2{font-size:clamp(2.4rem, 10vw, 4rem);line-height:1.05}
+    .plate .pcap p{
+      font-size:clamp(.88rem, 1.2vw, 1.05rem);
+      color:rgba(255,255,255,.85);
+      margin:0;
+      text-shadow:0 2px 8px rgba(0,0,0,.5);
     }
+    @media(max-width:768px){
+      .plate{padding:50px 0 70px}
+      .plate-stage{border-radius:16px;aspect-ratio:16/9}
+    }
+    /* ===== RESPONSIVE FIX v2: hamesha 3 cards ===== */
+.story{--pw:clamp(250px,24vw,310px)}
+.pc-viewport{
+  width:calc(var(--pw)*3 + 56px);   /* theek 3 cards ki jagah */
+  max-width:100%;
+  margin:0 auto;
+  padding:110px 0 70px;
+  touch-action:pan-y;
+}
+.pc-track{gap:28px;height:calc(var(--pw)*.75 + 250px)}
+.pc-track::before,.pc-track::after{content:none}
+.oyster-grid>*{min-width:0}
+.plate .pcap{right:20px}
+
+/* tablet */
+@media(min-width:769px) and (max-width:1000px){
+  .story{--pw:clamp(200px,29vw,270px)}
+}
+
+/* mobile: beech me ek card, dono side ke cards ka kinara dikhta hai */
+@media(max-width:768px){
+  .story{--pw:min(62vw,260px)}
+  .pc-viewport{width:calc(100% - 24px);padding:50px 0 60px}
+  .pc-track{gap:16px}
+  .panel.is-active,.panel.is-active:hover{transform:scale(1.04) translateY(-8px)!important}
+}
+@media(max-width:420px){
+  .h2,.oyster-content .h2,.cta-box .h2{font-size:2.1rem}
+}
+
+/* ===== VEDYRA NATURAL SHOWCASE SECTION ===== */
+.vedyra{
+  position:relative;
+  background:linear-gradient(180deg, var(--bg-vedyra-top) 0%, var(--bg-vedyra-top) 48%, var(--bg-vedyra-bot) 48%, var(--bg-vedyra-bot) 100%);
+  color:#ffffff;
+  padding:clamp(72px, 8vw, 115px) 0;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+.vedyra-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  align-items:start;
+  gap:clamp(28px, 4.5vw, 68px);
+}
+.vedyra-copy{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding:clamp(10px, 1.5vw, 24px) 0 clamp(10px, 1.5vw, 24px) clamp(0px, 2vw, 28px);
+}
+.vedyra-head{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:end;
+  text-align:center;
+  margin-bottom:clamp(54px, 7vw, 102px);
+}
+.vedyra-title{
+  font:400 clamp(2.1rem, 4.1vw, 4.2rem)/1.08 var(--font-vedyra-title);
+  letter-spacing:.015em;
+  color:#ffffff;
+  margin:0 0 clamp(10px, 1.1vw, 16px);
+}
+.vedyra-sub{
+  font:400 clamp(1.15rem, 1.9vw, 1.75rem)/1.3 var(--font-vedyra-sub);
+  color:rgba(255,255,255,.94);
+  margin:0;
+  letter-spacing:.01em;
+}
+.vedyra-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:var(--vedyra-btn-bg);
+  color:#ffffff;
+  margin-left:clamp(0px, 1.4vw, 20px);
+  padding:15px 40px;
+  font:700 1rem/1 var(--sans);
+  letter-spacing:.03em;
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
+  transition:transform .22s ease, filter .22s ease, box-shadow .22s ease;
+}
+.vedyra-btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+  box-shadow:0 14px 30px rgba(0,0,0,.3);
+}
+.vedyra-visual{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.vedyra-visual img{
+  width:100%;
+  max-width:560px;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 24px 36px rgba(0,0,0,.38));
+  transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.vedyra-visual:hover img{
+  transform:scale(1.03) translateY(-4px);
+}
+@media(max-width:900px){
+  .vedyra{
+    background:linear-gradient(180deg, var(--bg-vedyra-top) 0%, var(--bg-vedyra-top) 42%, var(--bg-vedyra-bot) 42%, var(--bg-vedyra-bot) 100%);
+    padding:60px 0 70px;
+  }
+  .vedyra-grid{
+    grid-template-columns:1fr;
+    text-align:start;
+    gap:36px;
+  }
+  .vedyra-copy{
+    align-items:center;
+    padding:0;
+  }
+  .vedyra-head{
+    margin-bottom:32px;
+  }
+  .vedyra-btn{
+    margin-left:0;
+  }
+  .vedyra-visual img{
+    max-width:420px;
+  }
+    .vedyra-btn{
+    padding:13px 32px;
+    font-size:.95rem;
+    background-color: var(--bg-collection-bot);
+    color: var(--earth);
+  }
+  .vedyra-head {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+@media(max-width:480px){
+  .vedyra-btn{
+    padding:13px 32px;
+    font-size:.95rem;
+    background-color: var(--bg-collection-bot);
+    color: var(--earth);
+  }
+  .vedyra-head {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
   </style>
 </head>
 <body>
@@ -350,7 +1049,9 @@
     <a class="nav-brand" href="#experience"><i class="bi bi-flower1"></i> Mushroom</a>
     <div class="nav-right">
       <a href="#oyster">Oyster</a>
+      <a href="#collection">Collection</a>
       <a href="#our-process">Our Process</a>
+      <a href="#our-story">Our Story</a>
       <a href="#testimonials">Reviews</a>
       <!-- <a class="btn-solid" href="https://wa.me/7982440029?text=Hi%21%20I%27d%20like%20to%20order%20fresh%20oyster%20mushrooms." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Order</a> -->
       <a class="btn-solid" href="#contact">Contact</a>
@@ -425,9 +1126,9 @@
 <!-- OYSTER SPOTLIGHT -->
 <section class="oyster" id="oyster">
   <div class="wrap oyster-grid">
-    <div class="oyster-visual" data-reveal>
+    <div class="oyster-visual">
       <div class="oyster-art">
-        <img id="oysterMainImg" src="img/oyster-single.png" alt="Fresh Oyster Mushroom" loading="lazy">
+        <img id="oysterMainImg" src="img/oyster-single.png" alt="Fresh Oyster Mushroom" loading="eager" width="464" height="322">
       </div>
       <div class="oyster-thumbs">
         <button type="button" class="thumb-btn active" data-src="img/oyster-single.png" title="Single Oyster Cap" aria-label="Single Oyster Cap">
@@ -515,11 +1216,65 @@
   </div>
 </section>
 
-<!-- OUR PROCESS: carousel card -->
+<!-- OYSTER MUSHROOM COLLECTION -->
+<section class="collection-hero" id="collection">
+  <div class="wrap">
+    <div class="collection-copy">
+      <span class="collection-eyebrow"><i class="bi bi-patch-check-fill"></i> Fresh Farm Harvest</span>
+      <h2>Oyster Mushroom<br>Collection</h2>
+      <p class="collection-desc">Fresh pearl, king, and elm oyster mushrooms, hand-picked at 4 AM from our clean, organic Delhi NCR grow-rooms.</p>
+      <a class="collection-btn" href="#our-process">View the collection <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="collection-stage">
+      <!-- 1: Elm Oyster -->
+      <div class="col-card col-card-left" data-reveal>
+        <div class="col-card-bg bg-elm"></div>
+        <div class="col-card-img">
+          <img src="img/oyster-4.png" alt="Fresh Elm Oyster Mushroom" loading="lazy">
+        </div>
+        <div class="col-card-body">
+          <span class="col-card-tag">Elm Oyster</span>
+          <h4>Delicate &amp; Crisp</h4>
+          <p class="col-card-sub">Silky fan gills, gentle natural aroma</p>
+        </div>
+      </div>
+
+      <!-- 2: Pearl Oyster (Center Featured) -->
+      <div class="col-card col-card-center is-featured" data-reveal>
+        <span class="col-card-badge"><i class="bi bi-star-fill"></i> Farm Favorite</span>
+        <div class="col-card-bg bg-pearl"></div>
+        <div class="col-card-img">
+          <img src="img/oyster-1.webp" alt="Fresh Pearl Oyster Mushroom Cluster" loading="lazy">
+        </div>
+        <div class="col-card-body">
+          <span class="col-card-tag">Pearl Oyster</span>
+          <h4>Signature Cluster</h4>
+          <p class="col-card-sub">Meaty bite, prime morning harvest</p>
+        </div>
+      </div>
+
+      <!-- 3: King Oyster -->
+      <div class="col-card col-card-right" data-reveal>
+        <div class="col-card-bg bg-king"></div>
+        <div class="col-card-img">
+          <img src="img/oyster-5.png" alt="King Oyster Mushroom" loading="lazy">
+        </div>
+        <div class="col-card-body">
+          <span class="col-card-tag">King Oyster</span>
+          <h4>Thick &amp; Succulent</h4>
+          <p class="col-card-sub">Velvety caps, rich umami flavor</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <svg class="collection-cloud" id="collectionCloud" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"><path id="collectionCloudbase" d=""/></svg> -->
+</section>
 <section class="story" id="our-process">
-  <div class="story-head">
+  <div class="story-head" data-reveal>
     <span class="story-tag"><i class="bi bi-seedling"></i> How We Grow</span>
-    <h2 class="h2" data-reveal>Our Process</h2>
+    <h2 class="h2">Our Process</h2>
     <p class="story-sub">From fresh wheat straw to your kitchen plate in 12 carefully controlled steps.</p>
   </div>
 
@@ -528,10 +1283,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 01</span>
           <img src="process/step-1.jpg" alt="Raw Material Preparation" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 01</span>
           <h3>Raw Material Preparation</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -545,10 +1300,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 02</span>
           <img src="process/step-2.jpg" alt="Straw Soaking" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 02</span>
           <h3>Straw Soaking</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -562,10 +1317,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 03</span>
           <img src="process/step-3.jpg" alt="Pasteurization" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 03</span>
           <h3>Pasteurization</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -579,10 +1334,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 04</span>
           <img src="process/step-4.jpg" alt="Spawn Mixing" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 04</span>
           <h3>Spawn Mixing</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -596,10 +1351,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 05</span>
           <img src="process/step-5.jpg" alt="Bag Filling" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 05</span>
           <h3>Bag Filling</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -613,10 +1368,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 06</span>
           <img src="process/step-6.jpg" alt="Mycelium Growth" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 06</span>
           <h3>Mycelium Growth</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -630,10 +1385,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 07</span>
           <img src="process/step-7.jpg" alt="Pinhead Formation" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 07</span>
           <h3>Pinhead Formation</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -647,10 +1402,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 08</span>
           <img src="process/step-8.jpg" alt="Mushroom Growing" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 08</span>
           <h3>Mushroom Growing</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -664,10 +1419,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 09</span>
           <img src="process/step-9.jpg" alt="Harvesting" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 09</span>
           <h3>Harvesting</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -681,10 +1436,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 10</span>
           <img src="process/step-10.jpg" alt="Cleaning &amp; Sorting" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 10</span>
           <h3>Cleaning &amp; Sorting</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -698,10 +1453,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 11</span>
           <img src="process/step-11.jpg" alt="Packaging" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 11</span>
           <h3>Packaging</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -715,10 +1470,10 @@
             <article class="panel">
         <div class="panel-back"></div>
         <div class="panel-img">
+          <span class="panel-badge">Step 12</span>
           <img src="process/step-12.jpg" alt="Market Delivery" loading="lazy">
         </div>
         <div class="panel-text">
-          <span class="panel-badge"> 12</span>
           <h3>Market Delivery</h3>
           <div class="panel-more"><div class="panel-more-in">
             <ul class="p-info">
@@ -731,31 +1486,82 @@
       </article>
           </div>
   </div>
-  
-  <div class="pc-controls">
-    <button type="button" class="pc-arrow" id="pcPrev" aria-label="Previous">&#8592;</button>
-    <div class="pc-dots" id="pcDots"></div>
-    <button type="button" class="pc-arrow" id="pcNext" aria-label="Next">&#8594;</button>
-  </div>
+
+  <div class="pc-dots" id="pcDots"></div>
 </section>
 
 <!-- PLATE: scroll-driven frames -->
 <section class="plate" id="plate">
-  <div class="sticky">
-    <canvas id="plateCanvas"></canvas>
-    <div class="beats">
-      <div class="pcap active" id="pcap-a">
-        <h2>Fresh in</h2>
-        <!-- <p>Oyster, garlic, chilli and greens.</p> -->
+  <div class="wrap">
+    <div class="story-head" data-reveal>
+      <span class="story-tag"><i class="bi bi-fire"></i> Fresh To Plate</span>
+      <h2 class="h2">From Pan to Plate</h2>
+      <p class="story-sub">Watch tender oyster mushrooms sear and glaze to golden, savory perfection.</p>
+    </div>
+
+    <div class="plate-stage" id="plateStage" data-reveal>
+      <canvas id="plateCanvas"></canvas>
+      <div class="beats">
+        <div class="pcap active" id="pcap-a">
+          <h2>Fresh in</h2>
+          <p>Cleaned oyster clusters with fresh herbs and garlic.</p>
+        </div>
+        <div class="pcap" id="pcap-b">
+          <h2>Falling in</h2>
+          <p>Every piece sears and browns in hot olive oil.</p>
+        </div>
+        <div class="pcap" id="pcap-c">
+          <h2>On your plate</h2>
+          <p>Glazed, aromatic and ready to savor.</p>
+        </div>
       </div>
-      <div class="pcap" id="pcap-b">
-        <h2>Falling in</h2>
-        <!-- <p>Every piece lands in its place.</p> -->
+    </div>
+  </div>
+</section>
+
+<!-- VEDYRA NATURAL SHOWCASE -->
+<section class="vedyra" id="vedyra-natural">
+  <div class="wrap">
+    <div class="vedyra-grid">
+      <div class="vedyra-copy" data-reveal>
+        <div class="vedyra-head">
+          <h2 class="vedyra-title">Vedyra Natural</h2>
+          <p class="vedyra-sub">Premium Oyster mushroom</p>
+        </div>
+        <a class="vedyra-btn" href="#collection">Explore More</a>
       </div>
-      <div class="pcap" id="pcap-c">
-        <h2>On your plate</h2>
-        <!-- <p>Seared, glazed and ready to eat.</p> -->
-        <!-- <a class="btn-solid" href="https://wa.me/7982440029?text=Hi%21%20I%27d%20like%20to%20order%20fresh%20oyster%20mushrooms." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Order now</a> -->
+
+      <div class="vedyra-visual" data-reveal>
+        <img src="img/oyster-mushroom.png" alt="Vedyra Natural Premium Oyster Mushroom" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY: scroll-driven frames -->
+<section class="plate farm-story" id="our-story">
+  <div class="wrap">
+    <div class="story-head" data-reveal>
+      <span class="story-tag"><i class="bi bi-journal-richtext"></i> Farm To Family</span>
+      <h2 class="h2">Our Story</h2>
+      <p class="story-sub">See how clean wheat straw, honest care, and pure harvesting bring wholesome flavor home.</p>
+    </div>
+
+    <div class="plate-stage" id="storyStage" data-reveal>
+      <canvas id="storyCanvas"></canvas>
+      <div class="beats">
+        <div class="pcap active" id="scap-a">
+          <h2>Pure Roots</h2>
+          <p>Fresh wheat straw soaked and prepared cleanly on our family farm.</p>
+        </div>
+        <div class="pcap" id="scap-b">
+          <h2>Grown With Care</h2>
+          <p>Nurtured daily until lush, organic oyster clusters bloom.</p>
+        </div>
+        <div class="pcap" id="scap-c">
+          <h2>Farm to Family</h2>
+          <p>Delivered fresh to enrich everyday meals in your kitchen.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -766,7 +1572,7 @@
   <div class="wrap reviews-top">
     <div>
       <span class="eyebrow">Customer Reviews</span>
-      <h2 class="h2" data-reveal>Loved by Kitchens &amp; Chefs</h2>
+      <h2 class="h2" data-reveal>Loved by Kitchens</h2>
       <p class="reviews-sub">Home cooks, restaurant chefs and cloud kitchens across Delhi NCR trust us for fresh, clean oyster mushrooms every week.</p>
     </div>
     
@@ -784,7 +1590,6 @@
           </div>
           <div class="rcard-info">
             <b>Pooja Batra</b>
-            <span class="rcard-role">Home Chef</span>
             <span class="rcard-org">Greater Kailash, New Delhi</span>
           </div>
         </figcaption>
@@ -799,7 +1604,6 @@
           </div>
           <div class="rcard-info">
             <b>Michael Grants</b>
-            <span class="rcard-role">Head Chef</span>
             <span class="rcard-org">Appers to Grapes, Gurugram</span>
           </div>
         </figcaption>
@@ -814,7 +1618,6 @@
           </div>
           <div class="rcard-info">
             <b>Arunav Roy</b>
-            <span class="rcard-role">Co-Founder</span>
             <span class="rcard-org">Botanica Kitchen, Noida</span>
           </div>
         </figcaption>
@@ -829,7 +1632,6 @@
           </div>
           <div class="rcard-info">
             <b>Devika Sen</b>
-            <span class="rcard-role">Executive Chef</span>
             <span class="rcard-org">Olive &amp; Thyme Bistro, South Delhi</span>
           </div>
         </figcaption>
@@ -844,7 +1646,6 @@
           </div>
           <div class="rcard-info">
             <b>Pooja Batra</b>
-            <span class="rcard-role">Home Chef</span>
             <span class="rcard-org">Greater Kailash, New Delhi</span>
           </div>
         </figcaption>
@@ -859,7 +1660,6 @@
           </div>
           <div class="rcard-info">
             <b>Michael Grants</b>
-            <span class="rcard-role">Head Chef</span>
             <span class="rcard-org">Appers to Grapes, Gurugram</span>
           </div>
         </figcaption>
@@ -874,7 +1674,6 @@
           </div>
           <div class="rcard-info">
             <b>Arunav Roy</b>
-            <span class="rcard-role">Co-Founder</span>
             <span class="rcard-org">Botanica Kitchen, Noida</span>
           </div>
         </figcaption>
@@ -889,7 +1688,6 @@
           </div>
           <div class="rcard-info">
             <b>Devika Sen</b>
-            <span class="rcard-role">Executive Chef</span>
             <span class="rcard-org">Olive &amp; Thyme Bistro, South Delhi</span>
           </div>
         </figcaption>
@@ -906,7 +1704,6 @@
           </div>
           <div class="rcard-info">
             <b>Rhea Kapoor</b>
-            <span class="rcard-role">Food Blogger</span>
             <span class="rcard-org">Taste &amp; Platter, Delhi</span>
           </div>
         </figcaption>
@@ -921,7 +1718,6 @@
           </div>
           <div class="rcard-info">
             <b>Chef Imran Ali</b>
-            <span class="rcard-role">Sous Chef</span>
             <span class="rcard-org">Smoke &amp; Spice Grill, Gurugram</span>
           </div>
         </figcaption>
@@ -936,7 +1732,6 @@
           </div>
           <div class="rcard-info">
             <b>Neha Verma</b>
-            <span class="rcard-role">Verified Buyer</span>
             <span class="rcard-org">Vasant Kunj, New Delhi</span>
           </div>
         </figcaption>
@@ -951,7 +1746,6 @@
           </div>
           <div class="rcard-info">
             <b>Karan Malhotra</b>
-            <span class="rcard-role">Cloud Kitchen Owner</span>
             <span class="rcard-org">Wok &amp; Skillet Co., Delhi</span>
           </div>
         </figcaption>
@@ -966,7 +1760,6 @@
           </div>
           <div class="rcard-info">
             <b>Rhea Kapoor</b>
-            <span class="rcard-role">Food Blogger</span>
             <span class="rcard-org">Taste &amp; Platter, Delhi</span>
           </div>
         </figcaption>
@@ -981,7 +1774,6 @@
           </div>
           <div class="rcard-info">
             <b>Chef Imran Ali</b>
-            <span class="rcard-role">Sous Chef</span>
             <span class="rcard-org">Smoke &amp; Spice Grill, Gurugram</span>
           </div>
         </figcaption>
@@ -996,7 +1788,6 @@
           </div>
           <div class="rcard-info">
             <b>Neha Verma</b>
-            <span class="rcard-role">Verified Buyer</span>
             <span class="rcard-org">Vasant Kunj, New Delhi</span>
           </div>
         </figcaption>
@@ -1011,7 +1802,6 @@
           </div>
           <div class="rcard-info">
             <b>Karan Malhotra</b>
-            <span class="rcard-role">Cloud Kitchen Owner</span>
             <span class="rcard-org">Wok &amp; Skillet Co., Delhi</span>
           </div>
         </figcaption>
@@ -1022,31 +1812,15 @@
 
 <!-- CTA -->
 <section class="cta" id="order-today">
-  <div class="cta-grid" data-reveal>
-    
-    <!-- LEFT SIDE -->
-    <div class="cta-left" id="ctaLeft">
-      <h2 class="h2">Fresh <em>Harvest</em></h2>
-      <p>Lush gourmet oyster cluster picked fresh at 4 AM from sterile grow-rooms.</p>
-      <p>Delicate layered fan gills with creamy golden-grey velvety caps and droplets.</p>
-      <p>Delivered direct to your kitchen door across Delhi NCR within 24 hours.</p>
-    </div>
-
-    <!-- CENTER: Floating Transparent PNG Mushroom -->
-    <div class="cta-center">
-      <div class="cta-img-wrap">
-        <img id="ctaCenterImg" src="img/cta-custom-oyster.png" alt="Fresh Organic Oyster Mushroom Cluster" loading="lazy">
+  <div class="wrap">
+    <div class="cta-box" data-reveal>
+      <h2 class="h2">Fresh Organic Mushrooms, <em>Delivered Daily</em></h2>
+      <p>Hand-picked at 4 AM from our clean Delhi NCR grow-rooms and delivered fresh to your kitchen within 24 hours.</p>
+      <div class="cta-actions">
+        <a class="btn-solid big" href="https://wa.me/7982440029?text=Hi%21%20I%27d%20like%20to%20order%20fresh%20oyster%20mushrooms." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Order on WhatsApp</a>
+        <a class="cta-btn-outline" href="#collection"><i class="bi bi-grid"></i> Explore Collection</a>
       </div>
     </div>
-
-    <!-- RIGHT SIDE -->
-    <div class="cta-right" id="ctaRight">
-      <h2 class="h2">Pure <em>Organic</em></h2>
-      <p>Grown on 100% pasteurized wheat straw beds with zero pesticides or sprays.</p>
-      <p>Packed with 3.1g natural plant protein, Vitamin D2, and immunity beta-glucans.</p>
-      <p>Restaurant-grade firm texture that sears beautifully with butter, garlic, and herbs.</p>
-    </div>
-
   </div>
 </section>
 
@@ -1060,7 +1834,7 @@
     </div>
     <div>
       <h5>Explore</h5>
-      <a href="#experience">Home</a><a href="#oyster">Oyster</a><a href="#our-process">Our Process</a><a href="#testimonials">Reviews</a>
+      <a href="#experience">Home</a><a href="#oyster">Oyster</a><a href="#collection">Collection</a><a href="#our-process">Our Process</a><a href="#our-story">Our Story</a><a href="#testimonials">Reviews</a>
     </div>
     <div>
       <h5>Connect</h5>
@@ -1075,7 +1849,7 @@
 <script>
 (function(){
   'use strict';
-  const COUNT=240, imgs=[]; let loaded=0, target=0, cur=0;
+  const COUNT=240, imgs=[]; let loaded=0, target=0, cur=0, smoothTravelT=0;
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const canvas=$('#mushroomCanvas'), ctx=canvas.getContext('2d');
   const hero=$('.scrolly'), nav=$('#nav'), bar=$('#scrollProgressBar'), hint=$('#hint');
@@ -1086,7 +1860,10 @@
   function size(){
     const d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
     canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';
-    ctx.setTransform(d,0,0,d,0,0);draw(Math.round(cur));
+    ctx.setTransform(d,0,0,d,0,0);
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality='high';
+    draw(Math.round(cur));
   }
   function draw(i){
     const img=imgs[Math.min(Math.max(i,0),COUNT-1)],w=innerWidth,h=innerHeight;
@@ -1113,38 +1890,205 @@
     return m>0?Math.min(Math.max(-r.top/m,0),1):0;
   };
 
-  // Plate section (168 frames)
-  const PN=168, pimgs=[]; let pcur=0;
-  const pc=$('#plateCanvas'), pctx=pc.getContext('2d'), plate=$('#plate');
-  const pcaps=[['pcap-a',0,.33],['pcap-b',.34,.68],['pcap-c',.7,1]].map(b=>[document.getElementById(b[0]),b[1],b[2]]);
-  function psize(){
-    if(!pc) return;
-    const d=Math.min(devicePixelRatio||1,2);
-    pc.width=innerWidth*d;pc.height=innerHeight*d;
-    pctx.setTransform(d,0,0,d,0,0);
-  }
-  function pdraw(f){
-    if(!pc) return;
-    const w=innerWidth,h=innerHeight,i=Math.floor(f),t=f-i;pctx.clearRect(0,0,w,h);
-    [[i,1],[Math.min(i+1,PN-1),t]].forEach(([k,a])=>{
-      const im=pimgs[k];if(!im||!im.naturalWidth||a<=0)return;
-      const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;
-      pctx.globalAlpha=a;pctx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
-    });pctx.globalAlpha=1;
-  }
-  let plateLoaded=false;
-  function loadPlate(){
-    if(plateLoaded)return;plateLoaded=true;
-    for(let i=0;i<PN;i++){
-      const im=new Image();im.src='frames-plate/p_'+i+'.jpg';
-      im.onload=()=>{if(i===0)pdraw(0)};pimgs.push(im);
+  let lastAnyWheelTime = 0;
+  window.addEventListener('wheel', () => {
+    lastAnyWheelTime = Date.now();
+  }, { passive: true });
+
+  // Reusable scroll-driven frame stage controller (Plate & Story sections)
+  function createFrameScrollSection(cfg){
+    const sec = $(cfg.secSel), stage = $(cfg.stageSel), cv = $(cfg.canvasSel);
+    const ctx2d = cv ? cv.getContext('2d') : null;
+    const caps = cfg.caps.map(b => [document.getElementById(b[0]), b[1], b[2]]);
+    const total = cfg.count;
+    const imgsArr = [];
+    let curF = 0, targetF = 0, lastValidImg = null, loadedAll = false, lastSecWheelTime = 0;
+
+    function size(){
+      if(!cv || !ctx2d) return;
+      const box = cv.parentElement;
+      const w = box ? box.clientWidth : (cv.clientWidth || 800);
+      const h = box ? box.clientHeight : (cv.clientHeight || 450);
+      const d = Math.min(devicePixelRatio || 1, 2);
+      cv.width = w * d;
+      cv.height = h * d;
+      cv.style.width = w + 'px';
+      cv.style.height = h + 'px';
+      ctx2d.setTransform(d, 0, 0, d, 0, 0);
+      ctx2d.imageSmoothingEnabled = true;
+      ctx2d.imageSmoothingQuality = 'high';
+      drawFrame(curF);
     }
+
+    function drawFrame(f){
+      if(!cv || !ctx2d) return;
+      const box = cv.parentElement;
+      const w = box ? box.clientWidth : (cv.clientWidth || 800);
+      const h = box ? box.clientHeight : (cv.clientHeight || 450);
+      const i = Math.min(Math.max(Math.round(f), 0), total - 1);
+      let im = imgsArr[i];
+      if(!im || !im.complete || !im.naturalWidth){
+        // Search nearest loaded frame for smooth zero-flicker scrubbing
+        let found = null;
+        for(let step = 1; step < 45; step++){
+          const prevIm = imgsArr[i - step], nextIm = imgsArr[i + step];
+          if(prevIm && prevIm.complete && prevIm.naturalWidth){ found = prevIm; break; }
+          if(nextIm && nextIm.complete && nextIm.naturalWidth){ found = nextIm; break; }
+        }
+        im = found || lastValidImg;
+      }
+      if(!im || !im.complete || !im.naturalWidth) return;
+      lastValidImg = im;
+      const d = Math.min(devicePixelRatio || 1, 2);
+      const targetW = Math.round(w * d), targetH = Math.round(h * d);
+      if(cv.width !== targetW || cv.height !== targetH){
+        cv.width = targetW;
+        cv.height = targetH;
+        ctx2d.setTransform(d, 0, 0, d, 0, 0);
+        ctx2d.imageSmoothingEnabled = true;
+        ctx2d.imageSmoothingQuality = 'high';
+      }
+      ctx2d.clearRect(0, 0, w, h);
+      const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+      const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+      ctx2d.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+
+    function loadSingle(i){
+      if(imgsArr[i]) return;
+      const im = new Image();
+      im.src = cfg.srcFor(i);
+      im.onload = () => { if(Math.abs(i - Math.round(curF)) <= 2) drawFrame(curF); };
+      imgsArr[i] = im;
+    }
+
+    function load(){
+      if(loadedAll || !cv) return;
+      loadedAll = true;
+      for(let i = 0; i < total; i++) loadSingle(i);
+    }
+
+    // Key frames load turant (first & last), baaki frames section ke paas aate hi ya page load ke baad preload ho jayenge
+    if(cv){
+      loadSingle(0);
+      loadSingle(total - 1);
+      if('IntersectionObserver' in window && sec){
+        const preObs = new IntersectionObserver((entries) => {
+          if(entries.some(en => en.isIntersecting)){
+            load();
+            preObs.disconnect();
+          }
+        }, { rootMargin: '2000px 0px' });
+        preObs.observe(sec);
+      }
+      window.addEventListener('load', () => setTimeout(load, 200));
+    }
+
+    if(sec){
+      sec.addEventListener('wheel', (e) => {
+        const dy = e.deltaY, dx = e.deltaX;
+        const delta = Math.abs(dy) > Math.abs(dx) ? dy : dx;
+        if(Math.abs(delta) < 1) return;
+
+        const pr = sec.getBoundingClientRect();
+        const sr = stage ? stage.getBoundingClientRect() : pr;
+        const vh = window.innerHeight;
+
+        if(sr.bottom < 40 || sr.top > vh - 40) return;
+        if(delta > 0 && pr.top > 90 && sr.bottom > vh - 10) return;
+        if(delta < 0 && pr.bottom < vh - 80 && sr.top < 70) return;
+
+        if(delta > 0 && targetF >= total - 1) return;
+        if(delta < 0 && targetF <= 0) return;
+
+        e.preventDefault();
+        lastSecWheelTime = Date.now();
+        lastAnyWheelTime = lastSecWheelTime;
+        targetF = Math.max(0, Math.min(total - 1, targetF + delta * cfg.wheelSpeed));
+      }, { passive: false });
+    }
+
+    window.addEventListener('scroll', () => {
+      if(!sec) return;
+      const pr = sec.getBoundingClientRect();
+      if(pr.top > window.innerHeight * 0.85){
+        if(targetF !== 0 || curF !== 0){
+          targetF = 0; curF = 0; drawFrame(0);
+          caps.forEach(([el, a]) => { if(el) el.classList.toggle('active', a === 0); });
+        }
+      } else if(pr.bottom < 0){
+        if(targetF !== total - 1 || curF !== total - 1){
+          targetF = total - 1; curF = total - 1; drawFrame(total - 1);
+          caps.forEach(([el, a, b]) => { if(el) el.classList.toggle('active', b === 1); });
+        }
+      }
+    }, { passive: true });
+
+    if(stage){
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchmove', (e) => {
+        const diffX = touchStartX - e.touches[0].clientX;
+        const step = diffX * (cfg.touchSpeed || 0.25);
+        if(Math.abs(step) >= 0.5){
+          lastSecWheelTime = Date.now();
+          targetF = Math.max(0, Math.min(total - 1, targetF + step));
+          touchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+    }
+
+    function tick(){
+      if(!sec) return;
+      if(Math.abs(targetF - curF) > 0.05){
+        curF += (targetF - curF) * 0.28;
+        drawFrame(curF);
+        const progress = curF / (total - 1);
+        caps.forEach(([el, a, b]) => { if(el) el.classList.toggle('active', progress >= a && progress <= b); });
+        return;
+      }
+      if(Date.now() - lastAnyWheelTime < 1500 || Date.now() - lastSecWheelTime < 3000) return;
+
+      const r = sec.getBoundingClientRect();
+      const vh = innerHeight;
+      if(r.bottom < 0 || r.top > vh) return;
+      const scrollSpan = vh + sec.offsetHeight * 0.5;
+      const p = Math.max(0, Math.min(1, (vh - r.top) / scrollSpan));
+      const tgt = p * (total - 1);
+      curF += (tgt - curF) * 0.22;
+      targetF = curF;
+      drawFrame(curF);
+      caps.forEach(([el, a, b]) => { if(el) el.classList.toggle('active', p >= a && p <= b); });
+    }
+
+    size();
+    return { size, tick };
   }
-  function plateTick(){
-    const p=prog(plate),tgt=p*(PN-1);pcur+=(tgt-pcur)*.25;pdraw(pcur);
-    pcaps.forEach(([el,a,b])=>{ if(el) el.classList.toggle('active',p>=a&&p<=b); });
-  }
-  psize();loadPlate();
+
+  // Plate section (168 frames) & Story section (288 frames: ezgif-frame-001.png .. ezgif-frame-288.png)
+  const plateCtrl = createFrameScrollSection({
+    secSel: '#plate',
+    stageSel: '#plateStage',
+    canvasSel: '#plateCanvas',
+    count: 168,
+    wheelSpeed: 0.14,
+    touchSpeed: 0.25,
+    srcFor: (i) => 'frames-plate/frame_' + i + '.png',
+    caps: [['pcap-a',0,.33],['pcap-b',.34,.68],['pcap-c',.7,1]]
+  });
+
+  const storyCtrl = createFrameScrollSection({
+    secSel: '#our-story',
+    stageSel: '#storyStage',
+    canvasSel: '#storyCanvas',
+    count: 288,
+    wheelSpeed: 0.24,
+    touchSpeed: 0.45,
+    srcFor: (i) => 'frames-story/ezgif-frame-' + String(i + 1).padStart(3, '0') + '.png',
+    caps: [['scap-a',0,.34],['scap-b',.35,.69],['scap-c',.7,1]]
+  });
 
   function loop(){
     // hero frame sequence
@@ -1154,54 +2098,108 @@
     if(hint) hint.classList.toggle('gone',p>.03);
     const d=target-cur;if(Math.abs(d)>.001){cur+=d*.3;draw(Math.round(cur))}
     
-    // plate tick
-    plateTick();
+    // plate & story ticks
+    plateCtrl.tick();
+    storyCtrl.tick();
 
     // Traveling Mushroom across Hero -> Landing smoothly into Section 2 (#oysterMainImg)
     const travelEl = document.getElementById('travelMushroom');
-    const heroSec = document.getElementById('experience');
     const oysterSec = document.getElementById('oyster');
     const targetArt = document.getElementById('oysterMainImg');
 
     if(travelEl && oysterSec && targetArt){
-      const oRect = oysterSec.getBoundingClientRect();
-      const artRect = targetArt.getBoundingClientRect();
-      const winH = window.innerHeight;
       const winW = window.innerWidth;
+      const winH = window.innerHeight;
+      const currentScroll = window.scrollY;
+      const heroEl = hero;
+      const heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
+      const artRect = targetArt.getBoundingClientRect();
 
-      // Start traveling when near bottom of Hero / entering Section 2
-      // Ends exactly when landed on Section 2's red circle showcase position
-      if(oRect.top <= winH && oRect.bottom >= 0){
-        // Calculate progress as user scrolls into Section 2
-        // When oysterSec top is around middle of screen, it lands perfectly in the showcase
-        const landPoint = winH * 0.25;
-        const startPoint = winH;
-        const progress = Math.min(Math.max((startPoint - oRect.top) / (startPoint - landPoint), 0), 1);
+      // Canvas cover math - matches draw(i) exactly on every screen size & orientation
+      const s = Math.max(winW / 1280, winH / 720);
+      const dw = 1280 * s;
+      const dh = 720 * s;
+      const ox = (winW - dw) / 2;
+      const oy = (winH - dh) / 2;
 
-        // Center start -> smoothly glides and lands directly at artRect coordinates
-        const startX = winW * 0.5;
-        const startY = -120; // Comes from top center
-        
-        // Exact center position of the showcase image (red circle area)
-        const targetX = artRect.left + artRect.width / 2;
-        const targetY = artRect.top + artRect.height / 2;
+      // Exact pixel coordinates and dimensions of the mushroom cropped directly from frame 239:
+      // Frame 1280x720: Exact center is (632, 252.5), Width is 232, Height is 161
+      const startX = ox + 0.49375 * dw;
+      const startY = oy + 0.35069 * dh;
+      const startW = 0.18125 * dw;
+      const startH = 0.22361 * dh;
 
-        const curX = startX + (targetX - startX) * progress;
-        const curY = startY + (targetY - startY) * progress;
-        const curScale = 1.25 - 0.25 * progress;
-        const curRot = (1 - progress) * -8;
+      // Target image dimensions and document coordinates
+      const hasValidTarget = artRect.width > 20 && artRect.height > 20;
+      const targetW = hasValidTarget ? artRect.width : (winW <= 800 ? Math.min(320, winW * 0.8) : 360);
+      const targetH = hasValidTarget ? artRect.height : (targetW * (322 / 464));
+      const docTargetX = hasValidTarget ? (artRect.left + artRect.width / 2) : (winW <= 800 ? winW * 0.5 : winW * 0.35);
+      const docTargetY = (hasValidTarget ? (artRect.top + artRect.height / 2) : (oysterSec.getBoundingClientRect().top + 180)) + currentScroll;
 
-        if(progress < 1){
-          travelEl.style.opacity = Math.min(progress * 2.5, 1);
-          travelEl.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%) scale(${curScale.toFixed(3)}) rotate(${curRot.toFixed(2)}deg)`;
-          targetArt.style.opacity = (progress * progress).toFixed(2);
-        } else {
-          // Fully arrived at red circle: hide floating duplicate, keep showcase 100% visible
-          travelEl.style.opacity = '0';
-          targetArt.style.opacity = '1';
-        }
+      // Hero exit scroll: when sticky canvas finishes and section 2 starts moving into view
+      const heroEndScroll = heroRect ? (currentScroll + heroRect.bottom - winH) : (winH * 4);
+      const docStartX = startX;
+      const docStartY = heroEndScroll + startY;
+
+      // Landing scroll: when targetArt reaches comfortable viewing area (40% from top of viewport)
+      const landScroll = docTargetY - (winH * 0.40);
+      const travelDist = Math.max(landScroll - heroEndScroll, 100);
+
+      // Target travel progress (0 = at Taste It, 1 = landed in Section 2)
+      let targetT = 0;
+      if(currentScroll >= landScroll){
+        targetT = 1;
+      } else if(currentScroll > heroEndScroll){
+        targetT = Math.min(Math.max((currentScroll - heroEndScroll) / travelDist, 0), 1);
       } else {
+        targetT = 0;
+      }
+
+      // Smooth damping LERP for buttery fluid glide (eliminates mousewheel notch jumps)
+      smoothTravelT += (targetT - smoothTravelT) * 0.22;
+      if(Math.abs(targetT - smoothTravelT) < 0.0008) smoothTravelT = targetT;
+      const t = smoothTravelT;
+
+      // Quintic smootherstep easing (zero jolt at departure, zero jolt at landing)
+      const ease = t * t * t * (t * (t * 6 - 15) + 10);
+
+      // Interpolate in document space for rock-solid monotonic motion
+      const curDocX = docStartX + (docTargetX - docStartX) * ease;
+      const curDocY = docStartY + (docTargetY - docStartY) * ease;
+
+      const curViewX = curDocX;
+      const curViewY = curDocY - currentScroll;
+      const curW = startW + (targetW - startW) * ease;
+      const curH = startH + (targetH - startH) * ease;
+
+      travelEl.style.width = curW.toFixed(1) + 'px';
+      travelEl.style.height = curH.toFixed(1) + 'px';
+      travelEl.style.transform = `translate3d(${(curViewX - curW / 2).toFixed(1)}px, ${(curViewY - curH / 2).toFixed(1)}px, 0)`;
+
+      // Soft drop-shadow fades in as it enters the bright white section
+      const shadowBlur = Math.round(28 * ease);
+      const shadowY = Math.round(16 * ease);
+      const shadowAlpha = (0.12 * ease).toFixed(3);
+      travelEl.style.filter = ease > 0.05 ? `drop-shadow(0 ${shadowY}px ${shadowBlur}px rgba(31,39,35,${shadowAlpha}))` : 'none';
+
+      if(t >= 0.998){
+        // Fully landed in Section 2
         travelEl.style.opacity = '0';
+        targetArt.style.opacity = '1';
+      } else if(t > 0.001){
+        // In flight: seamless cross-fade in the final 6% of landing so handoff is 100% invisible
+        const handoff = t > 0.94 ? (t - 0.94) / 0.06 : 0;
+        travelEl.style.opacity = (1 - handoff).toFixed(3);
+        targetArt.style.opacity = handoff.toFixed(3);
+      } else if(p >= 0.93){
+        // 👉 [MUSHROOM APPEAR TIMING]: 'p >= 0.93' par hi mushroom aayega (Taste It aane ke baad)
+        const heroFade = p >= 0.96 ? 1 : Math.max(0, (p - 0.93) / 0.03);
+        travelEl.style.opacity = heroFade.toFixed(2);
+        targetArt.style.opacity = '0';
+      } else {
+        // Earlier in Hero (before "Taste It")
+        travelEl.style.opacity = '0';
+        targetArt.style.opacity = '0';
       }
     }
 
@@ -1230,26 +2228,46 @@
     scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:'smooth'});
   }));
 
-  // oyster interactive thumbnail switcher
-  const mainOysterImg=$('#oysterMainImg'), thumbBtns=$$('.thumb-btn');
-  thumbBtns.forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      if(btn.classList.contains('active'))return;
-      thumbBtns.forEach(b=>b.classList.remove('active'));
+  // oyster interactive thumbnail switcher (smooth cross-fade & scale)
+  const mainOysterImg = $('#oysterMainImg'), thumbBtns = $$('.thumb-btn');
+  let thumbSwitching = false;
+
+  // Pre-cache all 5 images in memory so clicking is instant with zero network stutter
+  thumbBtns.forEach(btn => {
+    const s = btn.dataset.src;
+    if(s){ const img = new Image(); img.src = s; }
+  });
+
+  thumbBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.classList.contains('active') || thumbSwitching) return;
+      thumbSwitching = true;
+
+      thumbBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const src=btn.dataset.src;
-      if(mainOysterImg&&src){
-        mainOysterImg.style.opacity='0';
-        mainOysterImg.style.transform='scale(0.9)';
-        setTimeout(()=>{
-          mainOysterImg.src=src;
-          mainOysterImg.style.opacity='1';
-          if(src.indexOf('oyster-4') !== -1){
-            mainOysterImg.style.transform='scale(0.8)';
-          } else {
-            mainOysterImg.style.transform='scale(1)';
-          }
-        },160);
+
+      const src = btn.dataset.src;
+      if(mainOysterImg && src){
+        // Silky smooth fade out & micro scale
+        mainOysterImg.style.transition = 'opacity .24s cubic-bezier(.2,.8,.25,1), transform .24s cubic-bezier(.2,.8,.25,1)';
+        mainOysterImg.style.opacity = '0';
+        mainOysterImg.style.transform = 'scale(0.92) translateY(6px)';
+
+        setTimeout(() => {
+          mainOysterImg.src = src;
+          // Smooth fade in & settle
+          requestAnimationFrame(() => {
+            mainOysterImg.style.opacity = '1';
+            const isScale8 = src.indexOf('oyster-4') !== -1;
+            mainOysterImg.style.transform = isScale8 ? 'scale(0.8)' : 'scale(1) translateY(0)';
+            setTimeout(() => {
+              mainOysterImg.style.transition = '';
+              thumbSwitching = false;
+            }, 260);
+          });
+        }, 220);
+      } else {
+        thumbSwitching = false;
       }
     });
   });
@@ -1265,9 +2283,19 @@
   const prevSec = document.getElementById('oyster') || storySec.previousElementSibling;
   
   let idx = 0;
-  let timer = null;
   const total = panels.length; // 12
   const maxIdx = total - 1; // 11
+
+  // Position sync: upar se aane par Step 1 (0), niche se aane par Step 12 (maxIdx)
+  window.addEventListener('scroll', () => {
+    if (!storySec) return;
+    const r = storySec.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.85) {
+      if (idx !== 0) go(0);
+    } else if (r.bottom < 0) {
+      if (idx !== maxIdx) go(maxIdx);
+    }
+  }, { passive: true });
 
   // 12 steps indicators
   const DOTS = 3;
@@ -1277,7 +2305,6 @@
     b.setAttribute('aria-label', 'Group ' + (i+1));
     b.addEventListener('click', () => {
       go(Math.round(i * maxIdx / (DOTS - 1)));
-      restart();
     });
     dotsWrap.appendChild(b);
   }
@@ -1305,77 +2332,107 @@
     const offset = getOffset(idx);
     track.style.transform = 'translateX(' + (-offset) + 'px)';
 
-    panels.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    // The exact 3 visible cards on stage:
+    let leftIdx, centerIdx, rightIdx;
+    if (idx === 0) {
+      leftIdx = 0;
+      centerIdx = 1;
+      rightIdx = 2;
+    } else if (idx === maxIdx) {
+      leftIdx = maxIdx - 2;
+      centerIdx = maxIdx - 1;
+      rightIdx = maxIdx;
+    } else {
+      leftIdx = idx - 1;
+      centerIdx = idx;
+      rightIdx = idx + 1;
+    }
+
+    panels.forEach((el, i) => {
+      const isActive = (i === idx);
+      const isVisible = (i === leftIdx || i === centerIdx || i === rightIdx);
+      const isLeft = (i === leftIdx && !isActive);
+      const isRight = (i === rightIdx && !isActive);
+
+      el.classList.toggle('is-active', isActive);
+      el.classList.toggle('is-visible', isVisible);
+      el.classList.toggle('is-left', isLeft);
+      el.classList.toggle('is-right', isRight);
+      el.setAttribute('data-diff', i - idx);
+    });
     const group = Math.min(DOTS - 1, Math.floor(idx / (total / DOTS)));
     dots.forEach((d, i) => d.classList.toggle('active', i === group));
   }
 
-  function restart(){
-    clearInterval(timer);
-    // Optional slow auto advance, stops at last card
-    timer = setInterval(() => {
-      if(idx < maxIdx){
-        go(idx + 1);
-      } else {
-        clearInterval(timer);
-      }
-    }, 3800);
+  if(prev) {
+    prev.addEventListener('click', () => {
+      if(idx > 0) go(idx - 1);
+    });
   }
 
-  prev.addEventListener('click', () => {
-    if(idx > 0) go(idx - 1);
-    restart();
-  });
-
-  next.addEventListener('click', () => {
-    if(idx < maxIdx) {
-      go(idx + 1);
-    } else if(nextSec) {
-      // 12 complete ho gaya -> smoothly scroll to next section
-      nextSec.scrollIntoView({ behavior: 'smooth' });
-    }
-    restart();
-  });
+  if(next) {
+    next.addEventListener('click', () => {
+      if(idx < maxIdx) {
+        go(idx + 1);
+      } else if(nextSec) {
+        nextSec.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
   panels.forEach((el, i) => {
     el.addEventListener('click', () => {
       go(i);
-      restart();
     });
   });
 
-  vp.addEventListener('mouseenter', () => clearInterval(timer));
-  vp.addEventListener('mouseleave', restart);
+  // Mouse wheel & trackpad scroll: Step 1 se 12 tak slide hoga, dono directions me smooth chalega
+  let wheelAcc = 0;
+  let lastWheelTime = 0;
+  let stepCooldownUntil = 0;
 
-  // Mouse wheel scroll: Step 1 se 12 tak slide hoga, 12 complete hote hi agla section aayega
-  let wheelBusy = false;
   const handleWheel = (e) => {
     const dy = e.deltaY;
     const dx = e.deltaX;
     const delta = Math.abs(dy) > Math.abs(dx) ? dy : dx;
-    if (Math.abs(delta) < 8) return;
+    if (Math.abs(delta) < 1) return;
 
-    // Agar 12 par hai aur niche scroll kiya -> naturally agla section aane do
-    if (delta > 0 && idx >= maxIdx) {
-      return; 
+    if (storySec) {
+      const r = storySec.getBoundingClientRect();
+      const vr = vp ? vp.getBoundingClientRect() : r;
+      const vh = window.innerHeight;
+
+      // Stage screen se bahar ho to ignore
+      if (vr.bottom < 40 || vr.top > vh - 40) return;
+
+      // Aane par check (scroll down): section top <= 95 ya pura stage screen me fit ho
+      if (delta > 0 && r.top > 95 && vr.bottom > vh - 10) return;
+
+      // Aane par check (scroll up): section bottom >= vh - 80 ya stage top screen me aaye
+      if (delta < 0 && r.bottom < vh - 80 && vr.top < 65) return;
     }
-    // Agar 1 par hai aur upar scroll kiya -> naturally pichhla section aane do
-    if (delta < 0 && idx <= 0) {
-      return;
-    }
+
+    // Jane par check: Step 12 par niche scroll -> agla section; Step 1 par upar scroll -> pichhla section
+    if (delta > 0 && idx >= maxIdx) return;
+    if (delta < 0 && idx <= 0) return;
 
     e.preventDefault();
-    if (wheelBusy) return;
-    wheelBusy = true;
 
-    if (delta > 0) {
-      go(idx + 1);
-    } else {
-      go(idx - 1);
+    const now = Date.now();
+    if (now - lastWheelTime > 180 || (wheelAcc !== 0 && (wheelAcc > 0) !== (delta > 0))) {
+      wheelAcc = 0;
     }
-    restart();
+    lastWheelTime = now;
+    wheelAcc += delta;
 
-    setTimeout(() => { wheelBusy = false; }, 140);
+    if (now < stepCooldownUntil) return;
+
+    if (Math.abs(wheelAcc) >= 36) {
+      const dir = wheelAcc > 0 ? 1 : -1;
+      go(idx + dir);
+      wheelAcc = 0;
+      stepCooldownUntil = now + 110;
+    }
   };
 
   if (storySec) storySec.addEventListener('wheel', handleWheel, { passive: false });
@@ -1391,116 +2448,38 @@
     if (Math.abs(diffX) > 35) {
       if (diffX > 0 && idx < maxIdx) go(idx + 1);
       else if (diffX < 0 && idx > 0) go(idx - 1);
-      restart();
     }
   }, { passive: true });
 
   addEventListener('resize', () => go(idx));
   window.addEventListener('load', () => go(0));
   setTimeout(() => go(0), 40);
-  restart();
 })();
-  addEventListener('resize',()=>{size();psize()});
+  addEventListener('resize',()=>{size();plateCtrl.size();storyCtrl.size()});
   size();
   requestAnimationFrame(loop);
 
-  // Dynamic rotating CTA showcase (Image + Left & Right content cycle)
+  // Dynamic cloud divider for Collection section
   (function(){
-    const ctaL = document.getElementById('ctaLeft');
-    const ctaImg = document.getElementById('ctaCenterImg');
-    const ctaR = document.getElementById('ctaRight');
-    if(!ctaL || !ctaImg || !ctaR) return;
-
-    const slides = [
-      {
-        img: 'img/cta-custom-oyster.png',
-        leftH: 'Fresh <em>Harvest</em>',
-        leftPs: [
-          'Lush gourmet oyster cluster picked fresh at 4 AM from sterile grow-rooms.',
-          'Delicate layered fan gills with creamy golden-grey velvety caps and droplets.',
-          'Delivered direct to your kitchen door across Delhi NCR within 24 hours.'
-        ],
-        rightH: 'Pure <em>Organic</em>',
-        rightPs: [
-          'Grown on 100% pasteurized wheat straw beds with zero pesticides or sprays.',
-          'Packed with 3.1g natural plant protein, Vitamin D2, and immunity beta-glucans.',
-          'Restaurant-grade firm texture that sears beautifully with butter, garlic, and herbs.'
-        ]
-      },
-      {
-        img: 'img/oyster-2.png',
-        leftH: 'Grey <em>Oyster</em>',
-        leftPs: [
-          'Classic plump velvety grey caps with rich natural forest aroma.',
-          'Develops a deep savoury umami flavor when pan-roasted.',
-          'Hand-sorted and cold-delivered at peak fresh tenderness.'
-        ],
-        rightH: 'Gourmet <em>Delight</em>',
-        rightPs: [
-          'High in antioxidants, natural zinc, and essential amino acids.',
-          'Crisps beautifully in olive oil, garlic, and fresh herbs.',
-          '100% organic substrate grown with zero chemicals or additives.'
-        ]
-      },
-      {
-        img: 'img/oyster-4.png',
-        leftH: 'Fan <em>Gills</em>',
-        leftPs: [
-          'Intricate fan-like gills that hold rich sauces and garlic butter.',
-          'Dense velvety flesh with gentle natural earthy sweetness.',
-          'Firm cap structure that retains texture in curries and pastas.'
-        ],
-        rightH: 'Health <em>Benefits</em>',
-        rightPs: [
-          'Rich in plant-based protein, Vitamin D2, and B-Complex vitamins.',
-          'Helps support natural heart health and vitality.',
-          'Pure, raw superfood perfect for keto, vegan, and clean diets.'
-        ]
-      },
-      {
-        img: 'img/oyster-3.png',
-        leftH: 'Kitchen <em>Ready</em>',
-        leftPs: [
-          'Hand-trimmed clean stems with zero muddy roots or waste.',
-          'Meaty steak-like texture that browns and sears in 5 minutes.',
-          '100% edible yield right out of the breathable eco box.'
-        ],
-        rightH: 'Chef <em>Choice</em>',
-        rightPs: [
-          'The preferred choice of boutique kitchens and master chefs.',
-          'Excellent holding power for rich gravies, grills, and roasts.',
-          'Packed cold in food-grade packaging to seal in moisture.'
-        ]
-      }
-    ];
-
-    let curCta = 0;
-    setInterval(() => {
-      curCta = (curCta + 1) % slides.length;
-      const s = slides[curCta];
-
-      // Fade out
-      ctaL.classList.add('fade-out');
-      ctaImg.classList.add('fade-out');
-      ctaR.classList.add('fade-out');
-
-      setTimeout(() => {
-        ctaImg.src = s.img;
-        
-        let leftHTML = '<h2 class="h2">' + s.leftH + '</h2>';
-        s.leftPs.forEach(p => { leftHTML += '<p>' + p + '</p>'; });
-        ctaL.innerHTML = leftHTML;
-
-        let rightHTML = '<h2 class="h2">' + s.rightH + '</h2>';
-        s.rightPs.forEach(p => { rightHTML += '<p>' + p + '</p>'; });
-        ctaR.innerHTML = rightHTML;
-
-        // Fade in
-        ctaL.classList.remove('fade-out');
-        ctaImg.classList.remove('fade-out');
-        ctaR.classList.remove('fade-out');
-      }, 450);
-    }, 4500);
+    var svg = document.getElementById('collectionCloud');
+    if(!svg) return;
+    var ns = 'http://www.w3.org/2000/svg';
+    var pts = [];
+    for(var x = -10; x <= 1210; x += 44){
+      var t = (x - 600) / 600;
+      var y = 34 + 58 * (1 - t * t);
+      pts.push([x, y]);
+      var c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', x);
+      c.setAttribute('cy', y + 10);
+      c.setAttribute('r', 30);
+      svg.appendChild(c);
+    }
+    var path = 'M0 140L0 ' + (pts[0][1] + 20);
+    pts.forEach(function(p){ path += ' L' + p[0] + ' ' + (p[1] + 20); });
+    path += ' L1200 140Z';
+    var base = document.getElementById('collectionCloudbase');
+    if(base) base.setAttribute('d', path);
   })();
 })();
 </script>
