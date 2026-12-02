@@ -1,6 +1,6 @@
 <?php
 $farmName = "Mushroom";
-$whatsappNumber = "7982440029";
+$whatsappNumber = "917982440029";
 $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to order fresh oyster mushrooms.");
 ?>
 <!DOCTYPE html>
@@ -26,7 +26,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       /* --- 1. BRAND COLORS --- */
       --forest: #33423B;               /* Primary Dark Forest (Hero, CTA, Process, Main Headings) */
       --earth: #673815;                /* Warm Earthy Brown (Buttons, Badges, Highlights, Accents) */
-      --amber: #e29b68;                /* Glowing Amber (Italic highlights, icons, active elements) */
+      --amber: #FCFCFC;                /* Glowing Amber (Italic highlights, icons, active elements) */
       --star-color: #f59e0b;           /* Review stars gold color */
 
       /* --- 2. BASE & TEXT COLORS --- */
@@ -91,7 +91,12 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
-    body{background:var(--forest);color:var(--white);font:400 1.05rem/1.65 var(--sans);overflow-x:hidden}
+    /* Lenis takes over smooth scrolling; native smooth would fight it */
+    html.lenis{scroll-behavior:auto}
+    html.lenis,html.lenis body{height:auto}
+    .lenis.lenis-smooth{scroll-behavior:auto!important}
+    .lenis.lenis-stopped{overflow:hidden}
+    body{background:var(--forest);color:var(--white);font:400 1.05rem/1.65 var(--sans);overflow-x:clip}
     img{max-width:100%;display:block}
     a{color:inherit;text-decoration:none}
     :focus-visible{outline:2px solid var(--white);outline-offset:3px}
@@ -115,8 +120,8 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     /* hero */
     .scrolly{height:500vh;position:relative}
     .sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--hero-bg)}
-    #mushroomCanvas{mix-blend-mode:screen;position:absolute;inset:0;width:100%;height:100%}
-    .sticky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.25));pointer-events:none}
+    #mushroomCanvas{position:absolute;inset:0;width:100%;height:100%}
+    .sticky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 60%,rgba(26,35,31,.22));pointer-events:none}
     .beats{position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:0 var(--site-pad);max-width:var(--site-max);margin:0 auto;pointer-events:none}
     .beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(16px,6vw,90px);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
     .beat.active{opacity:1;transform:none;pointer-events:auto}
@@ -186,13 +191,12 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     .oyster *{box-sizing:border-box}
     .oyster-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,6vw,80px);align-items:center}
     .oyster-visual{display:flex;flex-direction:column;align-items:center}
-    .oyster-art{position:relative;width:100%;max-width:440px;min-height:360px;background:transparent;overflow:visible;box-shadow:none;border:none;display:flex;align-items:center;justify-content:center}
-    .oyster-art img{width:auto;height:auto;max-width:100%;max-height:360px;object-fit:contain;filter:drop-shadow(0 16px 28px rgba(31,39,35,.12))}
-    .oyster-art img[src*="oyster-4"]{transform:scale(0.8)!important;max-height:295px!important}
+    .oyster-art{position:relative;width:clamp(240px,24vw,295px);height:clamp(210px,21vw,255px);margin:0 auto;background:transparent;overflow:visible;box-shadow:none;border:none;display:flex;align-items:center;justify-content:center}
+    .oyster-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(31,39,35,.12))}
     .ring{display:none}
     .oyster-thumbs{display:flex;gap:12px;margin-top:1.5rem;justify-content:center;flex-wrap:wrap}
-    .thumb-btn{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(51,66,59,.12);background:#ffffff;padding:4px;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.3,1),border-color .28s,box-shadow .28s;overflow:hidden;outline:none;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.06)}
-    .thumb-btn img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s ease}
+    .thumb-btn{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(51,66,59,.12);background:#ffffff;padding:6px;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.3,1),border-color .28s,box-shadow .28s;overflow:hidden;outline:none;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.06)}
+    .thumb-btn img{width:100%;height:100%;object-fit:contain;transition:transform .25s ease}
     .thumb-btn:hover{transform:translateY(-3px) scale(1.05);border-color:var(--earth);box-shadow:0 8px 18px rgba(163,92,57,.2)}
     .thumb-btn.active{border-color:var(--earth);box-shadow:0 0 0 3px rgba(163,92,57,.35),0 6px 14px rgba(0,0,0,.08);transform:scale(1.1)}
     .thumb-btn.active img{transform:scale(1.06)}
@@ -240,15 +244,67 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     .oyster-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:4.5rem}
     .oyster-card{background:#ffffff;border:1px solid rgba(51,66,59,.08);border-radius:10px;padding:30px 24px;text-align:center;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 6px 20px rgba(31,39,35,.04)}
     .oyster-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(31,39,35,.1)}
-    .oyster-card-img{width:auto;height:120px;margin:0 auto 1.2rem;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;justify-content:center}
-    .oyster-card-img img{width:auto;height:auto;max-width:100%;max-height:115px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.08));transition:transform .4s ease}
+    .oyster-card-img{width:135px;height:115px;margin:0 auto 1.2rem;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;justify-content:center}
+    .oyster-card-img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.08));transition:transform .4s ease}
     .oyster-card:hover .oyster-card-img img{transform:scale(1.08)}
     .oyster-card h4{font:600 1.35rem/1.2 var(--serif);margin-bottom:.5rem;color:var(--forest)}
     .oyster-card p{font-size:.92rem;line-height:1.5;color:rgba(31,39,35,.8);margin:0}
 
-    @media(max-width:800px){.oyster-grid{grid-template-columns:1fr}.oyster-art{max-width:320px;margin:0 auto}}
+    @media(max-width:800px){.oyster-grid{grid-template-columns:1fr}.oyster-art{width:240px;height:210px;margin:0 auto}}
 
-/* ===== process carousel (3D Stage) ===== */
+/* ===== process: squeeze carousel (plain HTML/CSS/JS) ===== */
+.sq{
+  --sq-hero:560px;
+  --sq-ease:cubic-bezier(.16,1,.3,1);
+  --sq-ms:1000ms;
+  position:relative;
+  max-width:var(--site-max);
+  margin:0 auto;
+  padding:0 var(--site-pad);
+  box-sizing:border-box;
+  font-family:var(--font-sans);
+}
+.sq-controls{display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px}
+.sq-arrow{width:40px;height:40px;border:0;border-radius:8px;background:var(--amber);color:var(--forest);display:grid;place-items:center;cursor:pointer;font-size:1rem;transition:opacity .25s ease,transform .25s ease}
+.sq-arrow:hover{opacity:.88;transform:translateY(-1px)}
+.sq-arrow:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.sq-window{position:relative;width:100%;height:340px;overflow:hidden}
+.sq-strip{position:absolute;inset:0;display:flex;align-items:stretch;transition:transform var(--sq-ms) var(--sq-ease);will-change:transform}
+.sq-tab{position:relative;flex:0 0 auto;height:100%;padding:0;border:0;border-radius:6px;overflow:hidden;background:#3f5049;cursor:pointer;isolation:isolate;transition:width var(--sq-ms) var(--sq-ease),margin var(--sq-ms) var(--sq-ease);-webkit-tap-highlight-color:transparent}
+.sq-tab:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.sq-tab img{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:var(--sq-hero);min-width:100%;max-width:none;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.sq-tab::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 60%);pointer-events:none}
+.sq-badge{position:absolute;left:14px;bottom:14px;z-index:1;padding:5px 12px;border-radius:99px;background:rgba(0,0,0,.35);color:#fff;font-size:.75rem;font-weight:600;letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity var(--sq-ms) var(--sq-ease)}
+.sq-tab.is-front .sq-badge{opacity:1}
+.sq-panels{display:grid;margin-top:24px}
+.sq-copy{grid-area:1/1;display:flex;flex-direction:column;gap:16px;opacity:0;visibility:hidden;transition:opacity var(--sq-ms) var(--sq-ease),visibility var(--sq-ms)}
+.sq-copy.is-front{opacity:1;visibility:visible}
+.sq-copy p{max-width:46rem;margin:0;font-size:15px;line-height:1.6;color:var(--text-light-muted);text-wrap:balance}
+.sq-title{color:var(--white);font-weight:600}
+.sq-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;background:var(--amber);color:var(--forest);font-weight:600;font-size:.95rem;text-decoration:none;transition:opacity .25s ease,transform .25s ease}
+.sq-btn:hover{opacity:.9;transform:translateY(-1px)}
+@media(min-width:1024px){
+  .sq-copy{flex-direction:row;justify-content:space-between;align-items:flex-start;gap:40px}
+  .sq-copy p{font-size:17px}
+}
+/* no animation until the first layout pass, so nothing jumps on load */
+.sq:not(.is-ready) .sq-strip,.sq:not(.is-ready) .sq-tab,.sq:not(.is-ready) .sq-copy{transition:none}
+
+/* ===== 3D depth for cards (JS adds a gentle tilt on pointer move) ===== */
+.oyster-card{
+  transform-style:preserve-3d;
+  will-change:transform;
+  transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s ease;
+}
+.oyster-card .oyster-card-img{
+  transform:translateZ(28px);
+  transition:transform .6s cubic-bezier(.16,1,.3,1);
+}
+@media(max-width:640px){
+  .story-head .story-sub{font-size:.95rem}
+}
+
+/* ===== process carousel (legacy 3D Stage CSS, kept for safety) ===== */
 .story{
   position:relative;
   background:var(--bg-process);
@@ -631,7 +687,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       z-index:5;
     }
     .col-card-badge i{
-      color:#e29b68;
+      color:#FCFCFC;
       font-size:.72rem;
     }
 
@@ -766,17 +822,18 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     .rcard-org{font-size:.78rem;color:rgba(51,66,59,.55);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
     /* cta (Clean centered layout: 1 heading + 1 paragraph + 2 buttons) */
-    .cta{position:relative;background:var(--bg-cta);color:#ffffff;padding:clamp(80px,9vw,120px) 0;overflow:hidden;font-family:var(--serif)}
+    .cta{position:relative;background:var(--bg-cta);color:#ffffff;padding:clamp(80px,9.5vw,125px) 0;overflow:hidden;font-family:var(--sans)}
     .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 35%,rgba(255,255,255,.06),transparent 75%);pointer-events:none}
-    .cta-box{position:relative;z-index:2;max-width:46rem;margin:0 auto;text-align:center}
-    .cta-box .h2{font:700 clamp(2.2rem,4.4vw,3.6rem)/1.12 var(--serif);color:#ffffff;margin:0 0 1.1rem;letter-spacing:-.025em}
+    .cta-box{position:relative;z-index:2;max-width:48rem;margin:0 auto;text-align:center}
+    .cta-box .h2{font:600 clamp(2.3rem,4.6vw,4rem)/1.12 var(--serif);color:#ffffff;margin:0 0 1.15rem;letter-spacing:-.015em}
     .cta-box .h2 em{font-style:italic;font-weight:400;color:var(--amber)}
-    .cta-box p{color:var(--text-light-muted);font-family:var(--serif);font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.65;max-width:38rem;margin:0 auto 2rem}
-    .cta-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px}
-    .cta-btn-outline{display:inline-flex;gap:.5rem;align-items:center;background:transparent;color:#ffffff;padding:1rem 2rem;border-radius:5px;font-weight:700;font-size:1.05rem;border:1.5px solid rgba(255,255,255,.4);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+    .cta-box p{color:var(--text-light-muted);font:400 clamp(1.02rem,1.35vw,1.16rem)/1.7 var(--sans);max-width:39rem;margin:0 auto 2.2rem}
+    .cta-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px}
+    .cta-actions .btn-solid.big{font-family:var(--sans);font-size:1rem;padding:.95rem 2rem;border-radius:6px}
+    .cta-btn-outline{display:inline-flex;gap:.55rem;align-items:center;background:transparent;color:#ffffff;padding:.95rem 2rem;border-radius:6px;font-family:var(--sans);font-weight:600;font-size:1rem;border:1.5px solid rgba(255,255,255,.42);transition:transform .2s ease,background .2s ease,border-color .2s ease}
     .cta-btn-outline:hover{transform:translateY(-2px);background:rgba(255,255,255,.1);border-color:#ffffff}
     @media(max-width:520px){
-      .cta-actions .btn-solid.big,.cta-btn-outline{width:100%;justify-content:center;padding:.9rem 1.5rem;font-size:1rem}
+      .cta-actions .btn-solid.big,.cta-btn-outline{width:100%;justify-content:center;padding:.9rem 1.5rem;font-size:.98rem}
     }
     .foot{background:var(--bg-footer);color:var(--forest);padding:65px 0 26px;border-top:1px solid rgba(51,66,59,.08)}
     .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
@@ -791,42 +848,57 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     [data-reveal].in{opacity:1;transform:none}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}html{scroll-behavior:auto}}
 
-    /* plate & story sections (warm organic backgrounds, non-black) */
+    /* plate & story sections (warm organic backgrounds, full original 16:9 stage sticky until last frame) */
     .plate{
       position:relative;
       background:var(--bg-plate);
       color:var(--forest);
-      padding:clamp(65px, 7vw, 105px) 0 clamp(75px, 8vw, 115px);
-      overflow:hidden;
+      min-height:var(--plate-runway, 270vh);
+      padding:clamp(84px, 9vh, 108px) 0 clamp(36px, 5vh, 56px);
+      overflow-x:clip;
       box-sizing:border-box;
+      display:flex;
+      flex-direction:column;
     }
     .plate.farm-story{
       background:var(--bg-story);
+      --plate-runway:330vh;
     }
     .plate .wrap{
+      flex:1;
+      width:100%;
       max-width:var(--site-max);
       margin:0 auto;
       padding:0 var(--site-pad);
       box-sizing:border-box;
+    }
+    .plate .story-head{
+      width:100%;
+      margin:0 auto clamp(20px, 3vh, 34px);
+      padding:0;
     }
     .plate .story-head .story-tag{
       background:rgba(51,66,59,.08);
       color:var(--forest);
       border:1px solid rgba(51,66,59,.16);
       box-shadow:0 3px 10px rgba(51,66,59,.06);
+      margin-bottom:10px;
     }
     .plate .story-head .story-tag i{
       color:var(--earth);
     }
     .plate .story-head .h2{
       color:var(--forest);
+      margin:0 0 8px;
     }
     .plate .story-head .story-sub{
       color:rgba(51,66,59,.8);
     }
     .plate-stage{
-      position:relative;
+      position:sticky;
+      top:76px;
       width:100%;
+      height:auto;
       aspect-ratio:16/9;
       margin:0 auto;
       overflow:hidden;
@@ -885,7 +957,8 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       text-shadow:0 2px 8px rgba(0,0,0,.5);
     }
     @media(max-width:768px){
-      .plate{padding:50px 0 70px}
+      .plate{--plate-runway:200vh;padding:74px 0 36px}
+      .plate.farm-story{--plate-runway:250vh}
       .plate-stage{border-radius:16px;aspect-ratio:16/9}
     }
     /* ===== RESPONSIVE FIX v2: hamesha 3 cards ===== */
@@ -1065,7 +1138,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
 </nav>
 
 <!-- Traveling Mushroom Actor across Hero -> Section 2 Landing -->
-<img id="travelMushroom" src="img/oyster-single.png" alt="Traveling Oyster Mushroom" aria-hidden="true">
+<img id="travelMushroom" src="assets/images/oyster-single.png" alt="Traveling Oyster Mushroom" aria-hidden="true">
 
 <!-- HERO: scroll-driven frame sequence -->
 <section class="scrolly" id="experience">
@@ -1080,7 +1153,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
 
       <div class="beat left" id="beat-b">
         <article class="hcard">
-          <!-- <img src="img/oyster-1.webp" alt="Oyster mushroom cluster" width="280" height="280"> -->
+          <!-- <img src="assets/images/oyster-1.webp" alt="Oyster mushroom cluster" width="280" height="280"> -->
           <div>
             <h2> Clean <br> Growth </h2>
             <!-- <h2>Clean Growth</h2> -->
@@ -1092,7 +1165,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
 
       <div class="beat right" id="beat-c">
         <article class="hcard">
-          <!-- <img src="img/oyster-2.png" alt="Oyster mushroom caps" width="280" height="280"> -->
+          <!-- <img src="assets/images/oyster-2.png" alt="Oyster mushroom caps" width="280" height="280"> -->
           <div>
             <h2>Inside <br> Out</h2>
             <!-- <p>Protein, fiber, vitamin D and B-complex.</p> -->
@@ -1103,7 +1176,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
 
       <div class="beat left" id="beat-d">
         <article class="hcard">
-          <!-- <img src="img/oyster-4.png" alt="Fresh oyster mushrooms" width="280" height="280"> -->
+          <!-- <img src="assets/images/oyster-4.png" alt="Fresh oyster mushrooms" width="280" height="280"> -->
           <div>
             <h2>Farm <br> Fast</h2>
             <!-- <p>At your kitchen within 24 hours.</p> -->
@@ -1114,7 +1187,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
 
       <div class="beat center" id="beat-e">
         <article class="hcard hcard-cta">
-          <!-- <img src="img/oyster-3.png" alt="Oyster mushrooms in kitchen bowl" width="280" height="280"> -->
+          <!-- <img src="assets/images/oyster-3.png" alt="Oyster mushrooms in kitchen bowl" width="280" height="280"> -->
           <div>
             <h2>Taste It</h2>
             <!-- <p>Silky, meaty, full of natural umami.</p> -->
@@ -1133,23 +1206,23 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
   <div class="wrap oyster-grid">
     <div class="oyster-visual">
       <div class="oyster-art">
-        <img id="oysterMainImg" src="img/oyster-single.png" alt="Fresh Oyster Mushroom" loading="eager" width="464" height="322">
+        <img id="oysterMainImg" src="assets/images/oyster-single.png" alt="Fresh Oyster Mushroom" loading="eager">
       </div>
       <div class="oyster-thumbs">
-        <button type="button" class="thumb-btn active" data-src="img/oyster-single.png" title="Single Oyster Cap" aria-label="Single Oyster Cap">
-          <img src="img/oyster-single.png" alt="Single Oyster Cap">
+        <button type="button" class="thumb-btn active" data-src="assets/images/oyster-single.png" title="Single Oyster Cap" aria-label="Single Oyster Cap">
+          <img src="assets/images/oyster-single.png" alt="Single Oyster Cap">
         </button>
-        <button type="button" class="thumb-btn" data-src="img/oyster-4.png" title="Layered Fan Gills" aria-label="Layered Fan Gills">
-          <img src="img/oyster-4.png" alt="Layered Fan">
+        <button type="button" class="thumb-btn" data-src="assets/images/oyster-4.png" title="Layered Fan Gills" aria-label="Layered Fan Gills">
+          <img src="assets/images/oyster-4.png" alt="Layered Fan">
         </button>
-        <button type="button" class="thumb-btn" data-src="img/oyster-3.png" title="Harvest Kitchen Bowl" aria-label="Harvest Kitchen Bowl">
-          <img src="img/oyster-3.png" alt="Harvest Bowl">
+        <button type="button" class="thumb-btn" data-src="assets/images/oyster-3.png" title="Harvest Kitchen Bowl" aria-label="Harvest Kitchen Bowl">
+          <img src="assets/images/oyster-3.png" alt="Harvest Bowl">
         </button>
-        <button type="button" class="thumb-btn" data-src="img/oyster-1.webp" title="Pearl Oyster Cluster" aria-label="Pearl Oyster Cluster">
-          <img src="img/oyster-1.webp" alt="Pearl Cluster">
+        <button type="button" class="thumb-btn" data-src="assets/images/oyster-1.webp" title="Pearl Oyster Cluster" aria-label="Pearl Oyster Cluster">
+          <img src="assets/images/oyster-1.webp" alt="Pearl Cluster">
         </button>
-        <button type="button" class="thumb-btn" data-src="img/oyster-5.png" title="Live Fruiting Substrate" aria-label="Live Fruiting Substrate">
-          <img src="img/oyster-5.png" alt="Fruiting Block">
+        <button type="button" class="thumb-btn" data-src="assets/images/oyster-5.png" title="Live Fruiting Substrate" aria-label="Live Fruiting Substrate">
+          <img src="assets/images/oyster-5.png" alt="Fruiting Block">
         </button>
       </div>
     </div>
@@ -1199,21 +1272,21 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
   <div class="wrap oyster-gallery-grid" data-reveal>
     <div class="oyster-card">
       <div class="oyster-card-img">
-        <img src="img/oyster-2.png" alt="Dense Meaty Caps" loading="lazy">
+        <img src="assets/images/oyster-2.png" alt="Dense Meaty Caps" loading="lazy">
       </div>
       <h4>Dense Meaty Caps</h4>
       <p>Firm, silky texture with deep umami that sears beautifully without shrinking or releasing excess water.</p>
     </div>
     <div class="oyster-card">
       <div class="oyster-card-img">
-        <img src="img/oyster-1.webp" alt="Deep Feather Gills" loading="lazy">
+        <img src="assets/images/oyster-1.webp" alt="Deep Feather Gills" loading="lazy">
       </div>
       <h4>Deep Feather Gills</h4>
       <p>Delicate gill folds that drink up herb butter, garlic, olive oil, and regional spices instantly.</p>
     </div>
     <div class="oyster-card">
       <div class="oyster-card-img">
-        <img src="img/oyster-3.png" alt="100% Kitchen Ready" loading="lazy">
+        <img src="assets/images/oyster-3.png" alt="100% Kitchen Ready" loading="lazy">
       </div>
       <h4>100% Kitchen Ready</h4>
       <p>Hand-trimmed and sorted tender stems so every gram is succulent, flavorful and ready to cook.</p>
@@ -1236,7 +1309,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       <div class="col-card col-card-left" data-reveal>
         <div class="col-card-bg bg-elm"></div>
         <div class="col-card-img">
-          <img src="img/oyster-4.png" alt="Fresh Elm Oyster Mushroom" loading="lazy">
+          <img src="assets/images/oyster-4.png" alt="Fresh Elm Oyster Mushroom" loading="lazy">
         </div>
         <div class="col-card-body">
           <span class="col-card-tag">Elm Oyster</span>
@@ -1250,7 +1323,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
         <span class="col-card-badge"><i class="bi bi-star-fill"></i> Farm Favorite</span>
         <div class="col-card-bg bg-pearl"></div>
         <div class="col-card-img">
-          <img src="img/oyster-1.webp" alt="Fresh Pearl Oyster Mushroom Cluster" loading="lazy">
+          <img src="assets/images/oyster-1.webp" alt="Fresh Pearl Oyster Mushroom Cluster" loading="lazy">
         </div>
         <div class="col-card-body">
           <span class="col-card-tag">Pearl Oyster</span>
@@ -1263,7 +1336,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       <div class="col-card col-card-right" data-reveal>
         <div class="col-card-bg bg-king"></div>
         <div class="col-card-img">
-          <img src="img/oyster-5.png" alt="King Oyster Mushroom" loading="lazy">
+          <img src="assets/images/oyster-5.png" alt="King Oyster Mushroom" loading="lazy">
         </div>
         <div class="col-card-body">
           <span class="col-card-tag">King Oyster</span>
@@ -1277,53 +1350,56 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
   <!-- <svg class="collection-cloud" id="collectionCloud" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"><path id="collectionCloudbase" d=""/></svg> -->
 </section>
 <section class="story" id="our-process">
-  <div class="story-head" data-reveal>
+  <div class="story-head" data-reveal >
     <span class="story-tag"><i class="bi bi-seedling"></i> How We Grow</span>
     <h2 class="h2">Our Process</h2>
-    <p class="story-sub">From fresh wheat straw to your kitchen plate in 12 carefully controlled steps.</p>
+    <p class="story-sub ">From fresh wheat straw to your kitchen plate in 12 carefully controlled steps.</p>
   </div>
 
-  <div class="pc-viewport">
-    <div class="pc-track" id="pcTrack">
-      <?php
-      // info = hover par dikhne wali 3 points (apne hisaab se badal lena)
-      $processSteps = [
-        ["step"=>1,  "title"=>"Raw Material Preparation", "desc"=>"Preparing clean straw substrate for cultivation.",    "info"=>["Fresh, clean wheat straw","Chopped to uniform size","Checked for mould & damp"], "img"=>"process/step-1.jpg"],
-        ["step"=>2,  "title"=>"Straw Soaking",                                    "info"=>["Soaked in clean water","Around 6-8 hours","Extra water drained off"], "img"=>"process/step-2.jpg"],
-        ["step"=>3,  "title"=>"Pasteurization",                  "info"=>["Hot water / steam treatment","Around 65°C for 1-2 hours","Cooled before spawning"], "img"=>"process/step-3.jpg"],
-        ["step"=>4,  "title"=>"Spawn Mixing",                   "info"=>["Fresh, healthy spawn","Mixed evenly in layers","Done in a clean area"], "img"=>"process/step-4.jpg"],
-        ["step"=>5,  "title"=>"Bag Filling",                        "info"=>["Packed in clean bags","Pressed firmly, no air gaps","Tied & marked with date"], "img"=>"process/step-5.jpg"],
-        ["step"=>6,  "title"=>"Mycelium Growth",                   "info"=>["Dark, controlled room","Around 2-3 weeks","White growth covers the bag"], "img"=>"process/step-6.jpg"],
-        ["step"=>7,  "title"=>"Pinhead Formation",                    "info"=>["Bags opened & misted","Fresh air and humidity","Pins show in 2-3 days"], "img"=>"process/step-7.jpg"],
-        ["step"=>8,  "title"=>"Mushroom Growing",                      "info"=>["High-humidity grow room","Ready in a few days","Even, healthy clusters"], "img"=>"process/step-8.jpg"],
-        ["step"=>9,  "title"=>"Harvesting",                      "info"=>["Hand-picked at 4 AM","Only mature, firm caps","Gentle twist, no damage"], "img"=>"process/step-9.jpg"],
-        ["step"=>10, "title"=>"Cleaning & Sorting",                  "info"=>["Stem base trimmed","Graded by size & quality","Damaged pieces removed"], "img"=>"process/step-10.jpg"],
-        ["step"=>11, "title"=>"Packaging",                         "info"=>["Food-grade packing","Kept cool at 4°C","Weighed & sealed"], "img"=>"process/step-11.jpg"],
-        ["step"=>12, "title"=>"Market Delivery",          "info"=>["Cold-chain delivery","At your kitchen in 24 hours","Across Delhi NCR"], "img"=>"process/step-12.jpg"],
+  <?php
+  // Step data: PHP is the single source of truth. The carousel below is built from it.
+  // info = 3 short points shown under each step's description (edit freely).
+  $processSteps = [
+        ["step"=>1,  "title"=>"Raw Material Preparation", "desc"=>"Preparing clean straw substrate for cultivation.",    "info"=>["Fresh, clean wheat straw","Chopped to uniform size","Checked for mould & damp"], "img"=>"assets/process/process-1.jpg"],
+        ["step"=>2,  "title"=>"Straw Soaking",                                    "info"=>["Soaked in clean water","Around 6-8 hours","Extra water drained off"], "img"=>"assets/process/process-2.jpg"],
+        ["step"=>3,  "title"=>"Pasteurization",                  "info"=>["Hot water / steam treatment","Around 65°C for 1-2 hours","Cooled before spawning"], "img"=>"assets/process/process-3.jpg"],
+        ["step"=>4,  "title"=>"Spawn Mixing",                   "info"=>["Fresh, healthy spawn","Mixed evenly in layers","Done in a clean area"], "img"=>"assets/process/process-4.jpg"],
+        ["step"=>5,  "title"=>"Bag Filling",                        "info"=>["Packed in clean bags","Pressed firmly, no air gaps","Tied & marked with date"], "img"=>"assets/process/process-5.jpg"],
+        ["step"=>6,  "title"=>"Mycelium Growth",                   "info"=>["Dark, controlled room","Around 2-3 weeks","White growth covers the bag"], "img"=>"assets/process/process-6.jpg"],
+        ["step"=>7,  "title"=>"Pinhead Formation",                    "info"=>["Bags opened & misted","Fresh air and humidity","Pins show in 2-3 days"], "img"=>"assets/process/process-7.jpg"],
+        ["step"=>8,  "title"=>"Mushroom Growing",                      "info"=>["High-humidity grow room","Ready in a few days","Even, healthy clusters"], "img"=>"assets/process/process-8.jpg"],
+        ["step"=>9,  "title"=>"Harvesting",                      "info"=>["Hand-picked at 4 AM","Only mature, firm caps","Gentle twist, no damage"], "img"=>"assets/process/process-9.jpg"],
+        ["step"=>10, "title"=>"Cleaning & Sorting",                  "info"=>["Stem base trimmed","Graded by size & quality","Damaged pieces removed"], "img"=>"assets/process/process-10.jpg"],
+        ["step"=>11, "title"=>"Packaging",                         "info"=>["Food-grade packing","Kept cool at 4°C","Weighed & sealed"], "img"=>"assets/process/process-11.jpg"],
+        ["step"=>12, "title"=>"Market Delivery",          "info"=>["Cold-chain delivery","At your kitchen in 24 hours","Across Delhi NCR"], "img"=>"assets/process/process-12.jpg"],
       ];
-      foreach ($processSteps as $p): ?>
-      <article class="panel">
-        <div class="panel-back"></div>
-        <div class="panel-img">
-          <span class="panel-badge">Step <?php echo sprintf('%02d', $p['step']); ?></span>
-          <img src="<?php echo htmlspecialchars($p['img']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy">
-        </div>
-        <div class="panel-text">
-          <h3><?php echo htmlspecialchars($p['title']); ?></h3>
-          <div class="panel-more"><div class="panel-more-in">
-            <ul class="p-info">
-              <?php foreach ($p['info'] as $line): ?>
-              <li><i class="bi bi-check2-circle"></i><span><?php echo htmlspecialchars($line); ?></span></li>
-              <?php endforeach; ?>
-            </ul>
-          </div></div>
-        </div>
-      </article>
+  ?>
+  <div class="sq" id="sq" role="region" aria-roledescription="carousel" aria-label="Our process, step by step">
+    <div class="sq-controls">
+      <button type="button" class="sq-arrow" data-dir="-1" aria-label="Previous step"><i class="bi bi-chevron-left"></i></button>
+      <button type="button" class="sq-arrow" data-dir="1" aria-label="Next step"><i class="bi bi-chevron-right"></i></button>
+    </div>
+    <div class="sq-window">
+      <div class="sq-strip" role="tablist" aria-label="Process steps">
+        <?php foreach ($processSteps as $i => $p): ?>
+        <button type="button" class="sq-tab" role="tab" aria-selected="<?php echo $i === 0 ? 'true' : 'false'; ?>" aria-label="Step <?php echo sprintf('%02d', $p['step']); ?>: <?php echo htmlspecialchars($p['title']); ?>">
+          <img src="<?php echo htmlspecialchars($p['img']); ?>" alt="" loading="lazy" draggable="false">
+          <span class="sq-badge">Step <?php echo sprintf('%02d', $p['step']); ?></span>
+        </button>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <div class="sq-panels" aria-live="polite">
+      <?php foreach ($processSteps as $i => $p): $isLast = ($i === count($processSteps) - 1); ?>
+      <div class="sq-copy<?php echo $i === 0 ? ' is-front' : ''; ?>" <?php echo $i === 0 ? '' : 'aria-hidden="true"'; ?>>
+        <p><span class="sq-title"><?php echo htmlspecialchars($p['title']); ?>.</span> <span class="sq-desc"><?php echo htmlspecialchars(trim((!empty($p['desc']) ? $p['desc'] . ' ' : '') . implode(' · ', $p['info']) . '.')); ?></span></p>
+        <?php if ($isLast): ?>
+        <a class="sq-btn" href="<?php echo htmlspecialchars($wa); ?>" target="_blank" rel="noopener">Order fresh mushrooms <i class="bi bi-arrow-right"></i></a>
+        <?php endif; ?>
+      </div>
       <?php endforeach; ?>
     </div>
   </div>
-
-  <div class="pc-dots" id="pcDots"></div>
 </section>
 
 <!-- PLATE: scroll-driven frames -->
@@ -1368,7 +1444,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       </div>
 
       <div class="vedyra-visual" data-reveal>
-        <img src="img/oyster-mushroom.png" alt="Vedyra Natural Premium Oyster Mushroom" loading="lazy">
+        <img src="assets/images/oyster-mushroom.png" alt="Vedyra Natural Premium Oyster Mushroom" loading="lazy">
       </div>
     </div>
   </div>
@@ -1512,10 +1588,10 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
 <section class="cta" id="order-today">
   <div class="wrap">
     <div class="cta-box" data-reveal>
-      <h2 class="h2">Fresh Organic Mushrooms, <em>Delivered Daily</em></h2>
-      <p>Hand-picked at 4 AM from our clean Delhi NCR grow-rooms and delivered fresh to your kitchen within 24 hours.</p>
+      <h2 class="h2">Fresh Oyster Mushrooms</h2>
+      <p>Harvested fresh at 4 AM from our organic Delhi NCR grow-rooms and cold-delivered to your kitchen or restaurant within 24 hours.</p>
       <div class="cta-actions">
-        <a class="btn-solid big" href="<?php echo $wa; ?>" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Order on WhatsApp</a>
+        <a class="btn-solid big" href="<?php echo htmlspecialchars($wa); ?>" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Order on WhatsApp</a>
         <a class="cta-btn-outline" href="#collection"><i class="bi bi-grid"></i> Explore Collection</a>
       </div>
     </div>
@@ -1536,7 +1612,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     </div>
     <div>
       <h5>Connect</h5>
-      <a href="https://wa.me/7982440029" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
+      <a href="<?php echo htmlspecialchars($wa); ?>" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
       <a href="https://instagram.com" target="_blank" rel="noopener"><i class="bi bi-instagram"></i> Instagram</a>
       <a href="https://facebook.com" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> Facebook</a>
     </div>
@@ -1544,10 +1620,27 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
   <div class="copy">&copy; <?php echo date('Y'); ?> <?php echo $farmName; ?>. All rights reserved.</div>
 </footer>
 
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+/* Smooth scrolling (Lenis). Skipped for users who prefer reduced motion. */
+(function(){
+  if(!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lenis = new Lenis({
+    duration: 1.15,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    anchors: true
+  });
+  window.__lenis = lenis;
+  document.documentElement.classList.add('lenis');
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+})();
+</script>
 <script>
 (function(){
   'use strict';
-  const COUNT=240, imgs=[]; let loaded=0, target=0, cur=0, smoothTravelT=0;
+  const COUNT=50, imgs=[]; let loaded=0, target=0, cur=0, smoothTravelT=0, thumbSwitching=false, travelManualStop=false, heroLastImg=null;
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const canvas=$('#mushroomCanvas'), ctx=canvas.getContext('2d');
   const hero=$('.scrolly'), nav=$('#nav'), bar=$('#scrollProgressBar'), hint=$('#hint');
@@ -1564,14 +1657,25 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     draw(Math.round(cur));
   }
   function draw(i){
-    const img=imgs[Math.min(Math.max(i,0),COUNT-1)],w=innerWidth,h=innerHeight;
+    const idx = Math.min(Math.max(i, 0), COUNT - 1), w = innerWidth, h = innerHeight;
+    let img = imgs[idx];
+    if(!img || !img.complete || !img.naturalWidth){
+      let found = null;
+      for(let step = 1; step < 30; step++){
+        const prevIm = imgs[idx - step], nextIm = imgs[idx + step];
+        if(prevIm && prevIm.complete && prevIm.naturalWidth){ found = prevIm; break; }
+        if(nextIm && nextIm.complete && nextIm.naturalWidth){ found = nextIm; break; }
+      }
+      img = found || heroLastImg;
+    }
+    if(!img || !img.complete || !img.naturalWidth) return;
+    heroLastImg = img;
     ctx.clearRect(0,0,w,h);
-    if(!img||!img.complete||!img.naturalWidth)return;
     const s=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;
     ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
   }
   for(let i=0;i<COUNT;i++){
-    const im=new Image();im.src='frames/frame_'+i+'.jpg';
+    const im=new Image();im.src='assets/hero/hero-'+(i+1)+'.jpg';
     const tick=()=>{
       loaded++;
       const lb=$('#loaderBar'), lp=$('#loaderPercent');
@@ -1588,19 +1692,27 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     return m>0?Math.min(Math.max(-r.top/m,0),1):0;
   };
 
-  let lastAnyWheelTime = 0;
-  window.addEventListener('wheel', () => {
-    lastAnyWheelTime = Date.now();
-  }, { passive: true });
-
   // Reusable scroll-driven frame stage controller (Plate & Story sections)
   function createFrameScrollSection(cfg){
-    const sec = $(cfg.secSel), stage = $(cfg.stageSel), cv = $(cfg.canvasSel);
+    const sec = $(cfg.secSel), cv = $(cfg.canvasSel);
+    const stage = cv ? cv.parentElement : null;
+    const head = sec ? sec.querySelector('.story-head') : null;
     const ctx2d = cv ? cv.getContext('2d') : null;
     const caps = cfg.caps.map(b => [document.getElementById(b[0]), b[1], b[2]]);
     const total = cfg.count;
     const imgsArr = [];
-    let curF = 0, targetF = 0, lastValidImg = null, loadedAll = false, lastSecWheelTime = 0;
+    let curF = 0, lastValidImg = null, loadedAll = false, stickyTopPx = 76;
+
+    function updateStickyTop(){
+      if(!stage) return;
+      const vh = window.innerHeight || 800;
+      const sh = stage.offsetHeight || 450;
+      const navH = (nav && nav.offsetHeight) ? nav.offsetHeight : 68;
+      // Keep full-height 16:9 stage centered below navbar; if taller than viewport, pin bottom cleanly inside view so caption stays visible
+      stickyTopPx = Math.min(Math.round((vh - sh + navH) / 2), Math.round(vh - sh - 16));
+      if(sh <= vh - navH - 24) stickyTopPx = Math.max(navH + 8, stickyTopPx);
+      stage.style.top = stickyTopPx + 'px';
+    }
 
     function size(){
       if(!cv || !ctx2d) return;
@@ -1615,6 +1727,7 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       ctx2d.setTransform(d, 0, 0, d, 0, 0);
       ctx2d.imageSmoothingEnabled = true;
       ctx2d.imageSmoothingQuality = 'high';
+      updateStickyTop();
       drawFrame(curF);
     }
 
@@ -1682,109 +1795,71 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       window.addEventListener('load', () => setTimeout(load, 200));
     }
 
-    if(sec){
-      sec.addEventListener('wheel', (e) => {
-        const dy = e.deltaY, dx = e.deltaX;
-        const delta = Math.abs(dy) > Math.abs(dx) ? dy : dx;
-        if(Math.abs(delta) < 1) return;
+    function getProgress(){
+      if(!sec || !stage) return 0;
+      const r = sec.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const cs = getComputedStyle(sec);
+      const padTop = parseFloat(cs.paddingTop) || 0;
+      const padBot = parseFloat(cs.paddingBottom) || 0;
+      const headH = head ? (head.offsetHeight + (parseFloat(getComputedStyle(head).marginBottom) || 0)) : 0;
+      const offsetInSec = padTop + headH;
+      const sh = stage.offsetHeight || 450;
 
-        const pr = sec.getBoundingClientRect();
-        const sr = stage ? stage.getBoundingClientRect() : pr;
-        const vh = window.innerHeight;
+      const stageNaturalTop = r.top + offsetInSec;
+      const entryStart = vh * 0.92;
+      const entryFrac = 0.14;
 
-        if(sr.bottom < 40 || sr.top > vh - 40) return;
-        if(delta > 0 && pr.top > 90 && sr.bottom > vh - 10) return;
-        if(delta < 0 && pr.bottom < vh - 80 && sr.top < 70) return;
+      if(stageNaturalTop >= entryStart) return 0;
+      if(r.bottom - padBot <= stickyTopPx + sh) return 1;
 
-        if(delta > 0 && targetF >= total - 1) return;
-        if(delta < 0 && targetF <= 0) return;
-
-        e.preventDefault();
-        lastSecWheelTime = Date.now();
-        lastAnyWheelTime = lastSecWheelTime;
-        targetF = Math.max(0, Math.min(total - 1, targetF + delta * cfg.wheelSpeed));
-      }, { passive: false });
-    }
-
-    window.addEventListener('scroll', () => {
-      if(!sec) return;
-      const pr = sec.getBoundingClientRect();
-      if(pr.top > window.innerHeight * 0.85){
-        if(targetF !== 0 || curF !== 0){
-          targetF = 0; curF = 0; drawFrame(0);
-          caps.forEach(([el, a]) => { if(el) el.classList.toggle('active', a === 0); });
-        }
-      } else if(pr.bottom < 0){
-        if(targetF !== total - 1 || curF !== total - 1){
-          targetF = total - 1; curF = total - 1; drawFrame(total - 1);
-          caps.forEach(([el, a, b]) => { if(el) el.classList.toggle('active', b === 1); });
-        }
+      if(stageNaturalTop > stickyTopPx){
+        const ep = Math.max(0, Math.min(1, (entryStart - stageNaturalTop) / Math.max(1, entryStart - stickyTopPx)));
+        return entryFrac * ep;
       }
-    }, { passive: true });
 
-    if(stage){
-      let touchStartX = 0;
-      stage.addEventListener('touchstart', (e) => {
-        touchStartX = e.touches[0].clientX;
-      }, { passive: true });
-      stage.addEventListener('touchmove', (e) => {
-        const diffX = touchStartX - e.touches[0].clientX;
-        const step = diffX * (cfg.touchSpeed || 0.25);
-        if(Math.abs(step) >= 0.5){
-          lastSecWheelTime = Date.now();
-          targetF = Math.max(0, Math.min(total - 1, targetF + step));
-          touchStartX = e.touches[0].clientX;
-        }
-      }, { passive: true });
+      const stickySpan = Math.max(1, sec.offsetHeight - offsetInSec - padBot - sh);
+      const sFrac = Math.max(0, Math.min(1, (stickyTopPx - stageNaturalTop) / stickySpan));
+      const pinProgress = Math.min(1, sFrac / 0.90);
+      return entryFrac + (1 - entryFrac) * pinProgress;
     }
 
     function tick(){
       if(!sec) return;
-      if(Math.abs(targetF - curF) > 0.05){
-        curF += (targetF - curF) * 0.28;
-        drawFrame(curF);
-        const progress = curF / (total - 1);
-        caps.forEach(([el, a, b]) => { if(el) el.classList.toggle('active', progress >= a && progress <= b); });
-        return;
-      }
-      if(Date.now() - lastAnyWheelTime < 1500 || Date.now() - lastSecWheelTime < 3000) return;
-
-      const r = sec.getBoundingClientRect();
-      const vh = innerHeight;
-      if(r.bottom < 0 || r.top > vh) return;
-      const scrollSpan = vh + sec.offsetHeight * 0.5;
-      const p = Math.max(0, Math.min(1, (vh - r.top) / scrollSpan));
+      const p = getProgress();
       const tgt = p * (total - 1);
-      curF += (tgt - curF) * 0.22;
-      targetF = curF;
-      drawFrame(curF);
-      caps.forEach(([el, a, b]) => { if(el) el.classList.toggle('active', p >= a && p <= b); });
+
+      // Jab edge par ho ya step close ho to smoothly settle karo
+      if(Math.abs(tgt - curF) > 0.04){
+        curF += (tgt - curF) * 0.30;
+        drawFrame(curF);
+      } else if(curF !== tgt){
+        curF = tgt;
+        drawFrame(curF);
+      }
+
+      const activeProg = curF / Math.max(1, total - 1);
+      caps.forEach(([el, a, b]) => { if(el) el.classList.toggle('active', activeProg >= a && activeProg <= b); });
     }
 
     size();
     return { size, tick };
   }
 
-  // Plate section (168 frames) & Story section (288 frames: ezgif-frame-001.png .. ezgif-frame-288.png)
+  // Plate section (40 frames: plate-1.jpg .. plate-40.jpg) & Story section (288 frames: story-1.png .. story-288.png)
   const plateCtrl = createFrameScrollSection({
     secSel: '#plate',
-    stageSel: '#plateStage',
     canvasSel: '#plateCanvas',
-    count: 168,
-    wheelSpeed: 0.14,
-    touchSpeed: 0.25,
-    srcFor: (i) => 'frames-plate/frame_' + i + '.png',
+    count: 40,
+    srcFor: (i) => 'assets/plate/plate-' + (i + 1) + '.jpg',
     caps: [['pcap-a',0,.33],['pcap-b',.34,.68],['pcap-c',.7,1]]
   });
 
   const storyCtrl = createFrameScrollSection({
     secSel: '#our-story',
-    stageSel: '#storyStage',
     canvasSel: '#storyCanvas',
     count: 288,
-    wheelSpeed: 0.24,
-    touchSpeed: 0.45,
-    srcFor: (i) => 'frames-story/ezgif-frame-' + String(i + 1).padStart(3, '0') + '.png',
+    srcFor: (i) => 'assets/story/story-' + (i + 1) + '.png',
     caps: [['scap-a',0,.34],['scap-b',.35,.69],['scap-c',.7,1]]
   });
 
@@ -1813,39 +1888,41 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       const heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
       const artRect = targetArt.getBoundingClientRect();
 
-      // Canvas cover math - matches draw(i) exactly on every screen size & orientation
+      // If user scrolled back up into hero, allow travel flight again
+      if(p < 0.85 && travelManualStop){
+        travelManualStop = false;
+      }
+
+      // Target image dimensions matching Section 2 (.oyster-art) exact size
+      const hasValidTarget = artRect.width > 20 && artRect.height > 20;
+      const targetW = hasValidTarget ? artRect.width : (winW <= 800 ? 240 : Math.min(295, Math.max(240, winW * 0.24)));
+      const targetH = hasValidTarget ? artRect.height : (winW <= 800 ? 210 : Math.min(255, Math.max(210, winW * 0.21)));
+      const docTargetX = hasValidTarget ? (artRect.left + artRect.width / 2) : (winW <= 800 ? winW * 0.5 : winW * 0.35);
+      const docTargetY = (hasValidTarget ? (artRect.top + artRect.height / 2) : (oysterSec.getBoundingClientRect().top + 180)) + currentScroll;
+
+      // Canvas cover math - matches draw(i) cleanly without oversized ballooning
       const s = Math.max(winW / 1280, winH / 720);
       const dw = 1280 * s;
       const dh = 720 * s;
       const ox = (winW - dw) / 2;
       const oy = (winH - dh) / 2;
 
-      // Exact pixel coordinates and dimensions of the mushroom cropped directly from frame 239:
-      // Frame 1280x720: Exact center is (632, 252.5), Width is 232, Height is 161
-      const startX = ox + 0.49375 * dw;
-      const startY = oy + 0.35069 * dh;
-      const startW = 0.18125 * dw;
-      const startH = 0.22361 * dh;
-
-      // Target image dimensions and document coordinates
-      const hasValidTarget = artRect.width > 20 && artRect.height > 20;
-      const targetW = hasValidTarget ? artRect.width : (winW <= 800 ? Math.min(320, winW * 0.8) : 360);
-      const targetH = hasValidTarget ? artRect.height : (targetW * (322 / 464));
-      const docTargetX = hasValidTarget ? (artRect.left + artRect.width / 2) : (winW <= 800 ? winW * 0.5 : winW * 0.35);
-      const docTargetY = (hasValidTarget ? (artRect.top + artRect.height / 2) : (oysterSec.getBoundingClientRect().top + 180)) + currentScroll;
+      const startX = ox + 0.48698 * dw;
+      const startY = oy + 0.36366 * dh;
+      const startW = 0.16432 * dw;
+      const startH = 0.20648 * dh;
 
       // Hero exit scroll: when sticky canvas finishes and section 2 starts moving into view
       const heroEndScroll = heroRect ? (currentScroll + heroRect.bottom - winH) : (winH * 4);
       const docStartX = startX;
       const docStartY = heroEndScroll + startY;
 
-      // Landing scroll: when targetArt reaches comfortable viewing area (40% from top of viewport)
-      const landScroll = docTargetY - (winH * 0.40);
-      const travelDist = Math.max(landScroll - heroEndScroll, 100);
+      // Finish landing early (as soon as Section 2 visual enters upper-middle view so thumbs are ready)
+      const landScroll = Math.max(heroEndScroll + 80, docTargetY - (winH * 0.68));
+      const travelDist = Math.max(landScroll - heroEndScroll, 80);
 
-      // Target travel progress (0 = at Taste It, 1 = landed in Section 2)
       let targetT = 0;
-      if(currentScroll >= landScroll){
+      if(travelManualStop || currentScroll >= landScroll){
         targetT = 1;
       } else if(currentScroll > heroEndScroll){
         targetT = Math.min(Math.max((currentScroll - heroEndScroll) / travelDist, 0), 1);
@@ -1853,15 +1930,17 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
         targetT = 0;
       }
 
-      // Smooth damping LERP for buttery fluid glide (eliminates mousewheel notch jumps)
-      smoothTravelT += (targetT - smoothTravelT) * 0.22;
-      if(Math.abs(targetT - smoothTravelT) < 0.0008) smoothTravelT = targetT;
+      if(travelManualStop){
+        smoothTravelT = 1;
+      } else {
+        smoothTravelT += (targetT - smoothTravelT) * 0.28;
+        if(Math.abs(targetT - smoothTravelT) < 0.002) smoothTravelT = targetT;
+      }
       const t = smoothTravelT;
 
       // Quintic smootherstep easing (zero jolt at departure, zero jolt at landing)
       const ease = t * t * t * (t * (t * 6 - 15) + 10);
 
-      // Interpolate in document space for rock-solid monotonic motion
       const curDocX = docStartX + (docTargetX - docStartX) * ease;
       const curDocY = docStartY + (docTargetY - docStartY) * ease;
 
@@ -1874,30 +1953,24 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
       travelEl.style.height = curH.toFixed(1) + 'px';
       travelEl.style.transform = `translate3d(${(curViewX - curW / 2).toFixed(1)}px, ${(curViewY - curH / 2).toFixed(1)}px, 0)`;
 
-      // Soft drop-shadow fades in as it enters the bright white section
-      const shadowBlur = Math.round(28 * ease);
-      const shadowY = Math.round(16 * ease);
+      const shadowBlur = Math.round(24 * ease);
+      const shadowY = Math.round(14 * ease);
       const shadowAlpha = (0.12 * ease).toFixed(3);
       travelEl.style.filter = ease > 0.05 ? `drop-shadow(0 ${shadowY}px ${shadowBlur}px rgba(31,39,35,${shadowAlpha}))` : 'none';
 
-      if(t >= 0.998){
-        // Fully landed in Section 2
+      if(travelManualStop || t >= 0.996){
+        // Fully landed or user clicked a thumbnail: hide travel ghost, let #oysterMainImg show freely
         travelEl.style.opacity = '0';
-        targetArt.style.opacity = '1';
-      } else if(t > 0.001){
-        // In flight: seamless cross-fade in the final 6% of landing so handoff is 100% invisible
-        const handoff = t > 0.94 ? (t - 0.94) / 0.06 : 0;
-        travelEl.style.opacity = (1 - handoff).toFixed(3);
-        targetArt.style.opacity = handoff.toFixed(3);
-      } else if(p >= 0.93){
-        // 👉 [MUSHROOM APPEAR TIMING]: 'p >= 0.93' par hi mushroom aayega (Taste It aane ke baad)
-        const heroFade = p >= 0.96 ? 1 : Math.max(0, (p - 0.93) / 0.03);
-        travelEl.style.opacity = heroFade.toFixed(2);
-        targetArt.style.opacity = '0';
+        if(!thumbSwitching && targetArt.style.opacity !== '1') targetArt.style.opacity = '1';
+      } else if(t > 0.005){
+        const takeoff = Math.min(1, (t - 0.005) / 0.08);
+        const handoff = t > 0.90 ? (t - 0.90) / 0.10 : 0;
+        travelEl.style.opacity = (takeoff * (1 - handoff)).toFixed(3);
+        if(!thumbSwitching) targetArt.style.opacity = handoff.toFixed(3);
       } else {
-        // Earlier in Hero (before "Taste It")
+        // Inside Hero ("Taste It"): show only the real hero-50 mushroom (zero double overlap)
         travelEl.style.opacity = '0';
-        targetArt.style.opacity = '0';
+        if(!thumbSwitching) targetArt.style.opacity = '0';
       }
     }
 
@@ -1922,13 +1995,12 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
   // smooth anchor clicks with header offset
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
-    // scrollTo({top:t.getBoundingClientRect().top+scrollY-(t.id==='our-process'||t.id==='our-story'?0:60),behavior:'smooth'});
-    scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:'smooth'});
+    const off=t.classList.contains('plate')?0:60;
+    scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});
   }));
 
   // oyster interactive thumbnail switcher (smooth cross-fade & scale)
   const mainOysterImg = $('#oysterMainImg'), thumbBtns = $$('.thumb-btn');
-  let thumbSwitching = false;
 
   // Pre-cache all 5 images in memory so clicking is instant with zero network stutter
   thumbBtns.forEach(btn => {
@@ -1940,6 +2012,10 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     btn.addEventListener('click', () => {
       if(btn.classList.contains('active') || thumbSwitching) return;
       thumbSwitching = true;
+      travelManualStop = true;
+      smoothTravelT = 1;
+      const tEl = document.getElementById('travelMushroom');
+      if(tEl) tEl.style.opacity = '0';
 
       thumbBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1953,11 +2029,10 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
 
         setTimeout(() => {
           mainOysterImg.src = src;
-          // Smooth fade in & settle
+          // Smooth fade in & settle (all 5 images keep uniform size)
           requestAnimationFrame(() => {
             mainOysterImg.style.opacity = '1';
-            const isScale8 = src.indexOf('oyster-4') !== -1;
-            mainOysterImg.style.transform = isScale8 ? 'scale(0.8)' : 'scale(1) translateY(0)';
+            mainOysterImg.style.transform = 'scale(1) translateY(0)';
             setTimeout(() => {
               mainOysterImg.style.transition = '';
               thumbSwitching = false;
@@ -2179,6 +2254,134 @@ $wa = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode("Hi! I'd like to or
     var base = document.getElementById('collectionCloudbase');
     if(base) base.setAttribute('d', path);
   })();
+})();
+</script>
+<script>
+/* Process squeeze carousel: plain JavaScript, no framework.
+   The strip keeps every step in one row. Steps are ordered by distance from the
+   open one, so the open step is always first, the next three are columns, the
+   rest are slats, and the steps already passed sit as slats just off the left. */
+(function(){
+  const root = document.getElementById('sq');
+  if(!root) return;
+  const win = root.querySelector('.sq-window');
+  const strip = root.querySelector('.sq-strip');
+  const tabs = [...strip.querySelectorAll('.sq-tab')];
+  const copies = [...root.querySelectorAll('.sq-copy')];
+  const n = tabs.length;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GAP = 16, SLAT = 8, SLATGAP = 8, INTERVAL = 2000;
+  const maxD = Math.ceil(n / 2) - 1;         // furthest step we show to the right
+  let active = 0, timer = null, paused = false;
+  let hero = 0, cols = 0, colW = [];
+
+  const wrapD = d => { d = ((d % n) + n) % n; return d > maxD ? d - n : d; };
+
+  function layout(){
+    const W = win.clientWidth;
+    if(!W || n === 0) return;
+    if(maxD <= 0){                            // a single step fills the row
+      hero = W; cols = 0; colW = [];
+    } else if(W < 640){                       // phones: big picture, slats on the right
+      cols = 0;
+      const tail = Math.min(3, maxD);
+      hero = W - tail * (SLAT + SLATGAP);
+      colW = [];
+    } else {                                  // desktop/tablet: hero + 3 columns + slats
+      hero = Math.min(W * 0.6, 604);
+      cols = Math.min(3, maxD);
+      const tail = Math.min(3, maxD - cols);
+      const weights = [[1], [0.6, 0.4], [0.5, 0.3, 0.2]][cols - 1];
+      const room = W - hero - cols * GAP - tail * (SLAT + SLATGAP);
+      colW = weights.map(w => room * w);
+    }
+    const H = Math.max(180, hero * 9 / 16);   // the hero keeps a 16:9 picture
+    root.style.setProperty('--sq-hero', hero + 'px');
+    win.style.height = H + 'px';
+  }
+
+  function update(){
+    let leftPx = 0;
+    tabs.forEach((tab, i) => {
+      const d = wrapD(i - active);
+      const isCol = d >= 1 && d <= cols;
+      const w = d === 0 ? hero : (isCol ? colW[d - 1] : SLAT);
+      const m = d === 0 ? 0 : (isCol ? GAP : SLATGAP);
+      tab.style.order = d;
+      tab.style.width = w + 'px';
+      tab.style.marginLeft = m + 'px';
+      tab.classList.toggle('is-front', d === 0);
+      tab.setAttribute('aria-selected', d === 0 ? 'true' : 'false');
+      tab.tabIndex = d === 0 ? 0 : -1;
+      if(d < 0) leftPx += SLAT + SLATGAP;
+    });
+    strip.style.transform = `translateX(${-leftPx}px)`;
+    copies.forEach((c, i) => {
+      const on = i === active;
+      c.classList.toggle('is-front', on);
+      c.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+  }
+
+  function schedule(){
+    clearTimeout(timer);
+    if(reduce || paused || n < 2) return;
+    timer = setTimeout(() => goTo(active + 1), INTERVAL);
+  }
+
+  function goTo(i){
+    active = ((i % n) + n) % n;
+    update();
+    schedule();
+  }
+
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => { if(i !== active) goTo(i); }));
+  root.querySelectorAll('.sq-arrow').forEach(b =>
+    b.addEventListener('click', () => goTo(active + Number(b.dataset.dir))));
+
+  root.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight'){ e.preventDefault(); goTo(active + 1); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(active - 1); }
+  });
+
+  // swipe on touch screens
+  let sx = null;
+  win.addEventListener('pointerdown', e => { sx = e.clientX; });
+  win.addEventListener('pointerup', e => {
+    if(sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if(Math.abs(dx) > 40) goTo(active + (dx < 0 ? 1 : -1));
+  });
+
+  // pause autoplay while the reader is on the carousel
+  const pause = () => { paused = true; clearTimeout(timer); };
+  const resume = () => { paused = false; schedule(); };
+  root.addEventListener('mouseenter', pause);
+  root.addEventListener('mouseleave', resume);
+  root.addEventListener('focusin', pause);
+  root.addEventListener('focusout', resume);
+
+  // relayout on any width change (rotation, window resize)
+  new ResizeObserver(() => { layout(); update(); }).observe(win);
+  layout(); update(); schedule();
+  requestAnimationFrame(() => root.classList.add('is-ready'));
+})();
+</script>
+<script>
+/* 3D tilt for cards: only on devices with a precise pointer and no reduced-motion request */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.oyster-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform =
+        `perspective(900px) translateY(-6px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
 })();
 </script>
 </body>
